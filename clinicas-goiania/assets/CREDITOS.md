@@ -8,7 +8,7 @@ As fotografias são ilustrativas. As versões WebP foram redimensionadas e recor
 | Dra. Marília Barbosa | [Pexels 7088483](https://www.pexels.com/photo/7088483/) | [Pexels](https://www.pexels.com/license/) |
 | Clínica Cendi | [Arvee Marie, YnfGtpt2gf4](https://unsplash.com/photos/YnfGtpt2gf4) | [Unsplash](https://unsplash.com/license/) |
 | Atend Já Serrinha | [Tim Marshall, yEOCA6oiVqg](https://unsplash.com/photos/yEOCA6oiVqg) | [Unsplash](https://unsplash.com/license/) |
-| Clínica CMD | [Pexels 5726706](https://www.pexels.com/photo/5726706/) | [Pexels](https://www.pexels.com/license/) |
+| Clínica CMD | [Aparelho de ultrassom, Pavel Danilyuk](https://www.pexels.com/photo/photo-of-an-ultrasound-machine-7108390/) | [Pexels](https://www.pexels.com/license/) |
 
 As fontes DM Sans, Fraunces e Space Grotesk usam SIL Open Font License. Consulte os arquivos `*-OFL.txt` nesta pasta.
 
