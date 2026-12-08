@@ -7,13 +7,15 @@
   <meta name="description" content="Proposta independente de website para Clínica Cendi.">
   <title>Clínica Cendi · Proposta independente</title>
   <link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/room-herbario.webp" as="image">
   <link rel="stylesheet" href="../assets/demo.css">
   <link rel="stylesheet" href="../assets/editorial.css">
-  <link rel="stylesheet" href="../assets/cinema.css">
+  <link rel="stylesheet" href="../assets/immersive.css">
   <link rel="icon" href="../assets/favicon-herbario.ico" sizes="any">
   <script src="../assets/demo.js" defer></script>
 </head>
-<body class="herbario">
+<body class="herbario" data-theme="herbario">
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <header class="header">
     <a class="brand" href="#conteudo"><span class="mark" aria-hidden="true">c</span><span>Clínica Cendi</span></a>
@@ -21,24 +23,21 @@
     <nav aria-label="Nesta página"><a href="#guia">Guia</a><a href="#editorial">Publicações</a><a href="#local">Localização</a></nav>
   </header>
   <main id="conteudo">
-    <section class="hero">
-      <div class="lead">
-        <p class="eyebrow">Endocrinologia · Setor Bueno</p>
-        <h1>Endocrinologia <em>em Goiânia.</em></h1>
-        <p class="description">Conheça as especialidades e organize as informações para o primeiro atendimento.</p>
-        <div class="actions"><a class="button glow" href="https://www.clinicacendi.com.br/" rel="noreferrer">Conhecer a clínica <span aria-hidden="true">↗</span></a><a class="button glass" href="#guia">Ver guia <span aria-hidden="true">↓</span></a>
-    <a class="hero-map" href="https://www.google.com/maps?cid=1725438280517311566" rel="noreferrer">Ver unidade no Google Maps <span aria-hidden="true">↗</span></a></div>
+    <section class="immersive" aria-labelledby="film-title">
+    <div class="film-sticky">
+      <div class="film-fallback" aria-hidden="true">
+        <img class="fallback-room" src="../assets/room-herbario.webp" alt="" width="1600" height="900" fetchpriority="high">
+        <span class="fallback-name">Clínica Cendi</span>
+        <img class="fallback-person" src="../assets/portrait-herbario.webp" alt="" width="1056" height="1400" fetchpriority="high">
       </div>
-      <figure class="visual">
-    <span class="hero-name" aria-hidden="true">Clínica Cendi</span>
-    <img src="../assets/portrait-herbario.webp" alt="Profissional ilustrativo criado por IA" width="1056" height="1400" fetchpriority="high">
-    <div class="intro" aria-hidden="true"><span>Clínica Cendi</span></div>
-    <figcaption>Profissional ilustrativo · IA</figcaption>
-  </figure>
-    </section>
-    <section class="cinema" aria-label="Do atendimento à sua chegada">
-    <div class="scene-stage" aria-hidden="true"><img class="scene-image" src="../assets/scene-recepcao.webp" alt="" width="1400" height="788" loading="lazy" data-scene="0"><img class="scene-image" src="../assets/scene-consulta.webp" alt="" width="1400" height="788" loading="lazy" data-scene="1"><img class="scene-image" src="../assets/scene-chegada.webp" alt="" width="1400" height="788" loading="lazy" data-scene="2"><div class="scene-shade"></div><small>Ambientes conceituais criados por IA</small></div>
-    <div class="scene-chapters"><article class="chapter" data-chapter="0"><div><h2>Comece pela conversa.</h2><p>Consulte a equipe sobre o atendimento que você procura.</p><a class="button glass" href="https://www.clinicacendi.com.br/" rel="noreferrer">Falar com a clínica ↗</a></div></article><article class="chapter" data-chapter="1"><div><h2>Áreas de atendimento</h2><p>Veja as orientações de consultas e exames antes de agendar.</p><a class="button glass" href="#guia" >Explorar atendimento ↗</a></div></article><article class="chapter" data-chapter="2"><div><h2>Setor Bueno, Goiânia.</h2><p>Av. T-4, 619 · 19º andar, Buena Vista Office Design</p><a class="button glass" href="https://www.google.com/maps?cid=1725438280517311566" rel="noreferrer">Traçar minha rota ↗</a></div></article></div>
+      <div data-remotion-host aria-hidden="true"></div>
+      <h1 id="film-title" class="film-accessible">Clínica Cendi</h1>
+      <div class="film-bottom">
+        <p class="film-location">Centro de endocrinologia · Goiânia</p>
+        <div class="film-actions"><a href="https://www.clinicacendi.com.br/" rel="noreferrer">Conhecer a clínica ↗</a><a href="#guia">Conheça o atendimento ↓</a></div>
+        <small class="film-disclosure">Profissional ilustrativo criado por IA · Ambiente conceitual</small>
+      </div>
+    </div>
   </section>
     <section class="guide" id="guia">
       <div class="guide-title"><p class="eyebrow">Centro de endocrinologia</p><h2>Áreas de atendimento</h2></div>

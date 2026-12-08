@@ -7,13 +7,15 @@
   <meta name="description" content="Proposta independente de website para Dra. Marília Barbosa.">
   <title>Dra. Marília Barbosa · Proposta independente</title>
   <link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/room-caderno.webp" as="image">
   <link rel="stylesheet" href="../assets/demo.css">
   <link rel="stylesheet" href="../assets/editorial.css">
-  <link rel="stylesheet" href="../assets/cinema.css">
+  <link rel="stylesheet" href="../assets/immersive.css">
   <link rel="icon" href="../assets/favicon-caderno.ico" sizes="any">
   <script src="../assets/demo.js" defer></script>
 </head>
-<body class="caderno">
+<body class="caderno" data-theme="caderno">
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <header class="header">
     <a class="brand" href="#conteudo"><span class="mark" aria-hidden="true">mb</span><span>Dra. Marília Barbosa</span></a>
@@ -21,24 +23,21 @@
     <nav aria-label="Nesta página"><a href="#guia">Guia</a><a href="#editorial">Publicações</a><a href="#local">Localização</a></nav>
   </header>
   <main id="conteudo">
-    <section class="hero">
-      <div class="lead">
-        <p class="eyebrow">Endocrinologia pediátrica · Goiânia</p>
-        <h1>Crescer tem <em>seu tempo.</em></h1>
-        <p class="description">Um espaço para organizar as dúvidas da família sobre crescimento, desenvolvimento e puberdade.</p>
-        <div class="actions"><a class="button glow" href="https://linktr.ee/dra.mariliabarbosa" rel="noreferrer">Consultar atendimento <span aria-hidden="true">↗</span></a><a class="button glass" href="#guia">Ver guia <span aria-hidden="true">↓</span></a>
-    <a class="hero-map" href="https://www.google.com/maps/search/?api=1&amp;query=Dra+Mar%C3%ADlia+Barbosa&amp;query_place_id=ChIJM_imcwDxXpMRYFNdGuEfLAM" rel="noreferrer">Ver unidade no Google Maps <span aria-hidden="true">↗</span></a></div>
+    <section class="immersive" aria-labelledby="film-title">
+    <div class="film-sticky">
+      <div class="film-fallback" aria-hidden="true">
+        <img class="fallback-room" src="../assets/room-caderno.webp" alt="" width="1600" height="900" fetchpriority="high">
+        <span class="fallback-name">Dra. Marília Barbosa</span>
+        <img class="fallback-person" src="../assets/portrait-caderno.webp" alt="" width="1056" height="1400" fetchpriority="high">
       </div>
-      <figure class="visual">
-    <span class="hero-name" aria-hidden="true">Dra. Marília Barbosa</span>
-    <img src="../assets/portrait-caderno.webp" alt="Retrato recriado por IA com referência da Dra. Marília Barbosa" width="1056" height="1400" fetchpriority="high">
-    <div class="intro" aria-hidden="true"><span>Dra. Marília Barbosa</span></div>
-    <figcaption>Retrato recriado por IA</figcaption>
-  </figure>
-    </section>
-    <section class="cinema" aria-label="Do atendimento à sua chegada">
-    <div class="scene-stage" aria-hidden="true"><img class="scene-image" src="../assets/scene-recepcao.webp" alt="" width="1400" height="788" loading="lazy" data-scene="0"><img class="scene-image" src="../assets/scene-consulta.webp" alt="" width="1400" height="788" loading="lazy" data-scene="1"><img class="scene-image" src="../assets/scene-chegada.webp" alt="" width="1400" height="788" loading="lazy" data-scene="2"><div class="scene-shade"></div><small>Ambientes conceituais criados por IA</small></div>
-    <div class="scene-chapters"><article class="chapter" data-chapter="0"><div><h2>Comece pela conversa.</h2><p>Consulte a equipe sobre o atendimento que você procura.</p><a class="button glass" href="https://linktr.ee/dra.mariliabarbosa" rel="noreferrer">Falar com a clínica ↗</a></div></article><article class="chapter" data-chapter="1"><div><h2>O caderno da consulta</h2><p>Veja as orientações de consultas e exames antes de agendar.</p><a class="button glass" href="#guia" >Explorar atendimento ↗</a></div></article><article class="chapter" data-chapter="2"><div><h2>Nova Suíça, Goiânia.</h2><p>Rua C, 167 - 44</p><a class="button glass" href="https://www.google.com/maps/search/?api=1&query=Dra+Mar%C3%ADlia+Barbosa&query_place_id=ChIJM_imcwDxXpMRYFNdGuEfLAM" rel="noreferrer">Traçar minha rota ↗</a></div></article></div>
+      <div data-remotion-host aria-hidden="true"></div>
+      <h1 id="film-title" class="film-accessible">Dra. Marília Barbosa</h1>
+      <div class="film-bottom">
+        <p class="film-location">Endocrinologia pediátrica · Goiânia</p>
+        <div class="film-actions"><a href="https://linktr.ee/dra.mariliabarbosa" rel="noreferrer">Consultar atendimento ↗</a><a href="#guia">Conheça o atendimento ↓</a></div>
+        <small class="film-disclosure">Retrato recriado por IA · Ambiente conceitual</small>
+      </div>
+    </div>
   </section>
     <section class="guide" id="guia">
       <div class="guide-title"><p class="eyebrow">Endocrinologia pediátrica</p><h2>O caderno da consulta</h2></div>

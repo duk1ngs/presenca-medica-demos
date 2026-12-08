@@ -7,13 +7,15 @@
   <meta name="description" content="Proposta independente de website para Centro Médico América.">
   <title>Centro Médico América · Proposta independente</title>
   <link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/room-patio.webp" as="image">
   <link rel="stylesheet" href="../assets/demo.css">
   <link rel="stylesheet" href="../assets/editorial.css">
-  <link rel="stylesheet" href="../assets/cinema.css">
+  <link rel="stylesheet" href="../assets/immersive.css">
   <link rel="icon" href="../assets/favicon-patio.ico" sizes="any">
   <script src="../assets/demo.js" defer></script>
 </head>
-<body class="patio">
+<body class="patio" data-theme="patio">
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <header class="header">
     <a class="brand" href="#conteudo"><span class="mark" aria-hidden="true">A</span><span>Centro Médico América</span></a>
@@ -21,24 +23,21 @@
     <nav aria-label="Nesta página"><a href="#guia">Guia</a><a href="#editorial">Publicações</a><a href="#local">Localização</a></nav>
   </header>
   <main id="conteudo">
-    <section class="hero">
-      <div class="lead">
-        <p class="eyebrow">Consultas e exames · Bairro Goiá</p>
-        <h1>Centro Médico <em>América.</em></h1>
-        <p class="description">Encontre o caminho para a consulta ou o exame e veja onde fica a unidade do Bairro Goiá.</p>
-        <div class="actions"><a class="button glow" href="https://cmamerica.com.br/" rel="noreferrer">Consultar exames <span aria-hidden="true">↗</span></a><a class="button glass" href="#guia">Ver guia <span aria-hidden="true">↓</span></a>
-    <a class="hero-map" href="https://www.google.com/maps/search/?api=1&amp;query=Centro%20M%C3%A9dico%20Am%C3%A9rica%20Goi%C3%A2nia&amp;query_place_id=ChIJteKmeTn1XpMR-rADCr6mSrY" rel="noreferrer">Ver unidade no Google Maps <span aria-hidden="true">↗</span></a></div>
+    <section class="immersive" aria-labelledby="film-title">
+    <div class="film-sticky">
+      <div class="film-fallback" aria-hidden="true">
+        <img class="fallback-room" src="../assets/room-patio.webp" alt="" width="1600" height="900" fetchpriority="high">
+        <span class="fallback-name">Centro Médico América</span>
+        <img class="fallback-person" src="../assets/portrait-patio.webp" alt="" width="1056" height="1400" fetchpriority="high">
       </div>
-      <figure class="visual">
-    <span class="hero-name" aria-hidden="true">Centro Médico América</span>
-    <img src="../assets/portrait-patio.webp" alt="Profissional ilustrativo criado por IA" width="1056" height="1400" fetchpriority="high">
-    <div class="intro" aria-hidden="true"><span>Centro Médico América</span></div>
-    <figcaption>Profissional ilustrativo · IA</figcaption>
-  </figure>
-    </section>
-    <section class="cinema" aria-label="Do atendimento à sua chegada">
-    <div class="scene-stage" aria-hidden="true"><img class="scene-image" src="../assets/scene-recepcao.webp" alt="" width="1400" height="788" loading="lazy" data-scene="0"><img class="scene-image" src="../assets/scene-consulta.webp" alt="" width="1400" height="788" loading="lazy" data-scene="1"><img class="scene-image" src="../assets/scene-chegada.webp" alt="" width="1400" height="788" loading="lazy" data-scene="2"><div class="scene-shade"></div><small>Ambientes conceituais criados por IA</small></div>
-    <div class="scene-chapters"><article class="chapter" data-chapter="0"><div><h2>Comece pela conversa.</h2><p>Consulte a equipe sobre o atendimento que você procura.</p><a class="button glass" href="https://cmamerica.com.br/" rel="noreferrer">Falar com a clínica ↗</a></div></article><article class="chapter" data-chapter="1"><div><h2>Atendimento no Bairro Goiá</h2><p>Veja as orientações de consultas e exames antes de agendar.</p><a class="button glass" href="#guia" >Explorar atendimento ↗</a></div></article><article class="chapter" data-chapter="2"><div><h2>Bairro Goiá, Goiânia.</h2><p>Av. Frei Miguelino, 247</p><a class="button glass" href="https://www.google.com/maps/search/?api=1&query=Centro%20M%C3%A9dico%20Am%C3%A9rica%20Goi%C3%A2nia&query_place_id=ChIJteKmeTn1XpMR-rADCr6mSrY" rel="noreferrer">Traçar minha rota ↗</a></div></article></div>
+      <div data-remotion-host aria-hidden="true"></div>
+      <h1 id="film-title" class="film-accessible">Centro Médico América</h1>
+      <div class="film-bottom">
+        <p class="film-location">Consultas e exames · Goiânia</p>
+        <div class="film-actions"><a href="https://cmamerica.com.br/" rel="noreferrer">Consultar exames ↗</a><a href="#guia">Conheça o atendimento ↓</a></div>
+        <small class="film-disclosure">Profissional ilustrativo criado por IA · Ambiente conceitual</small>
+      </div>
+    </div>
   </section>
     <section class="guide" id="guia">
       <div class="guide-title"><p class="eyebrow">Consultas e exames</p><h2>Atendimento no Bairro Goiá</h2></div>

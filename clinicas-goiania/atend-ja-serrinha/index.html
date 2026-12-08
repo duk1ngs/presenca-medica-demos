@@ -7,13 +7,15 @@
   <meta name="description" content="Proposta independente de website para Atend Já Serrinha.">
   <title>Atend Já Serrinha · Proposta independente</title>
   <link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/room-mare.webp" as="image">
   <link rel="stylesheet" href="../assets/demo.css">
   <link rel="stylesheet" href="../assets/editorial.css">
-  <link rel="stylesheet" href="../assets/cinema.css">
+  <link rel="stylesheet" href="../assets/immersive.css">
   <link rel="icon" href="../assets/favicon-mare.ico" sizes="any">
   <script src="../assets/demo.js" defer></script>
 </head>
-<body class="mare">
+<body class="mare" data-theme="mare">
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <header class="header">
     <a class="brand" href="#conteudo"><span class="mark" aria-hidden="true">aj</span><span>Atend Já Serrinha</span></a>
@@ -21,25 +23,21 @@
     <nav aria-label="Nesta página"><a href="#guia">Guia</a><a href="#editorial">Publicações</a><a href="#local">Localização</a></nav>
   </header>
   <main id="conteudo">
-    <section class="hero">
-      <div class="lead">
-        <p class="eyebrow">Clínica médica · Unidade Serrinha</p>
-        <h1>Atend Já. <em>Unidade Serrinha</em></h1>
-        <p class="description">Encontre os canais da Atend Já Serrinha e confira onde fica a unidade antes de se deslocar.</p>
-        <p class="hero-address">Av. Feira de Santana, 56</p>
-        <div class="actions"><a class="button glow" href="https://goianiaserrinha.atendja.com.br/" rel="noreferrer">Ver atendimento da unidade <span aria-hidden="true">↗</span></a><a class="button glass" href="#guia">Ver guia <span aria-hidden="true">↓</span></a>
-    <a class="hero-map" href="https://www.google.com/maps?cid=3554029151758232117" rel="noreferrer">Ver unidade no Google Maps <span aria-hidden="true">↗</span></a></div>
+    <section class="immersive" aria-labelledby="film-title">
+    <div class="film-sticky">
+      <div class="film-fallback" aria-hidden="true">
+        <img class="fallback-room" src="../assets/room-mare.webp" alt="" width="1600" height="900" fetchpriority="high">
+        <span class="fallback-name">Atend Já Serrinha</span>
+        <img class="fallback-person" src="../assets/portrait-mare.webp" alt="" width="1056" height="1400" fetchpriority="high">
       </div>
-      <figure class="visual">
-    <span class="hero-name" aria-hidden="true">Atend Já Serrinha</span>
-    <img src="../assets/portrait-mare.webp" alt="Profissional ilustrativo criado por IA" width="1056" height="1400" fetchpriority="high">
-    <div class="intro" aria-hidden="true"><span>Atend Já Serrinha</span></div>
-    <figcaption>Profissional ilustrativo · IA</figcaption>
-  </figure>
-    </section>
-    <section class="cinema" aria-label="Do atendimento à sua chegada">
-    <div class="scene-stage" aria-hidden="true"><img class="scene-image" src="../assets/scene-recepcao.webp" alt="" width="1400" height="788" loading="lazy" data-scene="0"><img class="scene-image" src="../assets/scene-consulta.webp" alt="" width="1400" height="788" loading="lazy" data-scene="1"><img class="scene-image" src="../assets/scene-chegada.webp" alt="" width="1400" height="788" loading="lazy" data-scene="2"><div class="scene-shade"></div><small>Ambientes conceituais criados por IA</small></div>
-    <div class="scene-chapters"><article class="chapter" data-chapter="0"><div><h2>Comece pela conversa.</h2><p>Consulte a equipe sobre o atendimento que você procura.</p><a class="button glass" href="https://goianiaserrinha.atendja.com.br/" rel="noreferrer">Falar com a clínica ↗</a></div></article><article class="chapter" data-chapter="1"><div><h2>Da consulta ao retorno</h2><p>Veja as orientações de consultas e exames antes de agendar.</p><a class="button glass" href="#guia" >Explorar atendimento ↗</a></div></article><article class="chapter" data-chapter="2"><div><h2>Parque Amazônia, Goiânia.</h2><p>Av. Feira de Santana, 56 · Qd. 248, Lt. 26</p><a class="button glass" href="https://www.google.com/maps?cid=3554029151758232117" rel="noreferrer">Traçar minha rota ↗</a></div></article></div>
+      <div data-remotion-host aria-hidden="true"></div>
+      <h1 id="film-title" class="film-accessible">Atend Já Serrinha</h1>
+      <div class="film-bottom">
+        <p class="film-location">Clínica médica · Goiânia</p>
+        <div class="film-actions"><a href="https://goianiaserrinha.atendja.com.br/" rel="noreferrer">Ver atendimento da unidade ↗</a><a href="#guia">Conheça o atendimento ↓</a></div>
+        <small class="film-disclosure">Profissional ilustrativo criado por IA · Ambiente conceitual</small>
+      </div>
+    </div>
   </section>
     <section class="guide" id="guia">
       <div class="guide-title"><p class="eyebrow">Clínica médica</p><h2>Da consulta ao retorno</h2></div>

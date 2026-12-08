@@ -7,13 +7,15 @@
   <meta name="description" content="Proposta independente de website para Clínica CMD.">
   <title>Clínica CMD · Proposta independente</title>
   <link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/room-iris.webp" as="image">
   <link rel="stylesheet" href="../assets/demo.css">
   <link rel="stylesheet" href="../assets/editorial.css">
-  <link rel="stylesheet" href="../assets/cinema.css">
+  <link rel="stylesheet" href="../assets/immersive.css">
   <link rel="icon" href="../assets/favicon-iris.ico" sizes="any">
   <script src="../assets/demo.js" defer></script>
 </head>
-<body class="iris">
+<body class="iris" data-theme="iris">
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <header class="header">
     <a class="brand" href="#conteudo"><span class="mark" aria-hidden="true">CMD</span><span>Clínica CMD</span></a>
@@ -21,24 +23,21 @@
     <nav aria-label="Nesta página"><a href="#guia">Guia</a><a href="#editorial">Publicações</a><a href="#local">Localização</a></nav>
   </header>
   <main id="conteudo">
-    <section class="hero">
-      <div class="lead">
-        <p class="eyebrow">Ultrassonografia · Setor Sul</p>
-        <h1>Diagnóstico <em>por imagem.</em></h1>
-        <p class="description">Identifique o exame no seu pedido, consulte o preparo e siga para o canal oficial da clínica.</p>
-        <div class="actions"><a class="button glow" href="https://www.clinicacmdgo.com.br/" rel="noreferrer">Consultar exames na CMD <span aria-hidden="true">↗</span></a><a class="button glass" href="#guia">Ver guia <span aria-hidden="true">↓</span></a>
-    <a class="hero-map" href="https://www.google.com/maps/search/?api=1&amp;query=CMD&amp;query_place_id=ChIJHdpzOm7xXpMR4VEPUh4lOE4" rel="noreferrer">Ver unidade no Google Maps <span aria-hidden="true">↗</span></a></div>
+    <section class="immersive" aria-labelledby="film-title">
+    <div class="film-sticky">
+      <div class="film-fallback" aria-hidden="true">
+        <img class="fallback-room" src="../assets/room-iris.webp" alt="" width="1600" height="900" fetchpriority="high">
+        <span class="fallback-name">Clínica CMD</span>
+        <img class="fallback-person" src="../assets/portrait-iris.webp" alt="" width="1056" height="1400" fetchpriority="high">
       </div>
-      <figure class="visual">
-    <span class="hero-name" aria-hidden="true">Clínica CMD</span>
-    <img src="../assets/portrait-iris.webp" alt="Profissional ilustrativo criado por IA" width="1056" height="1400" fetchpriority="high">
-    <div class="intro" aria-hidden="true"><span>Clínica CMD</span></div>
-    <figcaption>Profissional ilustrativo · IA</figcaption>
-  </figure>
-    </section>
-    <section class="cinema" aria-label="Do atendimento à sua chegada">
-    <div class="scene-stage" aria-hidden="true"><img class="scene-image" src="../assets/scene-recepcao.webp" alt="" width="1400" height="788" loading="lazy" data-scene="0"><img class="scene-image" src="../assets/scene-consulta.webp" alt="" width="1400" height="788" loading="lazy" data-scene="1"><img class="scene-image" src="../assets/scene-chegada.webp" alt="" width="1400" height="788" loading="lazy" data-scene="2"><div class="scene-shade"></div><small>Ambientes conceituais criados por IA</small></div>
-    <div class="scene-chapters"><article class="chapter" data-chapter="0"><div><h2>Comece pela conversa.</h2><p>Consulte a equipe sobre o atendimento que você procura.</p><a class="button glass" href="https://www.clinicacmdgo.com.br/" rel="noreferrer">Falar com a clínica ↗</a></div></article><article class="chapter" data-chapter="1"><div><h2>Seu exame na CMD</h2><p>Veja as orientações de consultas e exames antes de agendar.</p><a class="button glass" href="#guia" >Explorar atendimento ↗</a></div></article><article class="chapter" data-chapter="2"><div><h2>Setor Sul, Goiânia.</h2><p>Rua 84, 414</p><a class="button glass" href="https://www.google.com/maps/search/?api=1&query=CMD&query_place_id=ChIJHdpzOm7xXpMR4VEPUh4lOE4" rel="noreferrer">Traçar minha rota ↗</a></div></article></div>
+      <div data-remotion-host aria-hidden="true"></div>
+      <h1 id="film-title" class="film-accessible">Clínica CMD</h1>
+      <div class="film-bottom">
+        <p class="film-location">Ultrassonografia · Goiânia</p>
+        <div class="film-actions"><a href="https://www.clinicacmdgo.com.br/" rel="noreferrer">Consultar exames na CMD ↗</a><a href="#guia">Conheça o atendimento ↓</a></div>
+        <small class="film-disclosure">Profissional ilustrativo criado por IA · Ambiente conceitual</small>
+      </div>
+    </div>
   </section>
     <section class="guide" id="guia">
       <div class="guide-title"><p class="eyebrow">Ultrassonografia</p><h2>Seu exame na CMD</h2></div>
