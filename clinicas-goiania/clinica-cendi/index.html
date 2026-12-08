@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Proposta independente de website para Clínica Cendi.">
+  <meta property="og:title" content="Clínica Cendi · Proposta independente">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="description" content="Clínica Cendi em Goiânia. Conheça as especialidades e organize as informações para o primeiro atendimento. Proposta independente.">
   <title>Clínica Cendi · Proposta independente</title>
   <link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/room-herbario.webp" as="image">
   <link rel="stylesheet" href="../assets/demo.css">
-  <link rel="stylesheet" href="../assets/editorial.css">
   <link rel="stylesheet" href="../assets/immersive.css">
   <link rel="icon" href="../assets/favicon-herbario.ico" sizes="any">
   <script src="../assets/demo.js" defer></script>
@@ -20,10 +21,15 @@
   <header class="header">
     <a class="brand" href="#conteudo"><span class="mark" aria-hidden="true">c</span><span>Clínica Cendi</span></a>
     <span class="header-proposal">Proposta independente</span>
-    <nav aria-label="Nesta página"><a href="#guia">Guia</a><a href="#editorial">Publicações</a><a href="#local">Localização</a></nav>
+    <nav aria-label="Nesta página"><a href="#guia">Atendimento</a><a href="#consultorio">Dúvidas</a><a href="#editorial">Publicações</a><a href="#local">Localização</a></nav>
   </header>
   <main id="conteudo">
-    <section class="immersive" aria-labelledby="film-title">
+    <div class="immersive">
+    <div class="site-intro" hidden>
+      <div class="intro-light" aria-hidden="true"></div>
+      <div class="intro-signature" aria-hidden="true"><span>c</span><strong>Clínica Cendi</strong></div>
+      <button class="intro-skip" type="button">Pular abertura</button>
+    </div>
     <div class="film-sticky">
       <div class="film-fallback" aria-hidden="true">
         <img class="fallback-room" src="../assets/room-herbario.webp" alt="" width="1600" height="900" fetchpriority="high">
@@ -31,49 +37,117 @@
         <img class="fallback-person" src="../assets/portrait-herbario.webp" alt="" width="1056" height="1400" fetchpriority="high">
       </div>
       <div data-remotion-host aria-hidden="true"></div>
+    </div>
+    <div class="journey-flow">
+      <section class="journey-entry" id="inicio" aria-labelledby="film-title" data-scene="entry" data-frame="112">
+      <div class="entry-sticky">
       <h1 id="film-title" class="film-accessible">Clínica Cendi</h1>
       <div class="film-bottom">
         <p class="film-location">Centro de endocrinologia · Goiânia</p>
-        <div class="film-actions"><a href="https://www.clinicacendi.com.br/" rel="noreferrer">Conhecer a clínica ↗</a><a href="#guia">Conheça o atendimento ↓</a></div>
-        <small class="film-disclosure">Profissional ilustrativo criado por IA · Ambiente conceitual</small>
+        <div class="film-actions"><a class="button glow" href="https://www.clinicacendi.com.br/" rel="noreferrer">Conhecer a clínica ↗</a><a class="button glass" href="#guia">Conheça o atendimento ↓</a></div>
       </div>
-    </div>
-  </section>
-    <section class="guide" id="guia">
-      <div class="guide-title"><p class="eyebrow">Centro de endocrinologia</p><h2>Áreas de atendimento</h2></div>
+      </div>
+      </section>
+
+    <section class="scene guide" id="guia" data-scene="services" data-frame="354" aria-labelledby="guide-title">
+      <div class="scene-copy"><p class="scene-path">Atendimento</p><h2 id="guide-title">Áreas de atendimento</h2>
       <ol class="services"><li class="service">
-    <span aria-hidden="true" class="step">01</span>
     <div><h3>Endocrinologia e metabologia</h3><p>Confirme com a clínica a agenda e as áreas de atendimento da equipe.</p></div>
   </li>
 <li class="service">
-    <span aria-hidden="true" class="step">02</span>
     <div><h3>Endocrinologia pediátrica</h3><p>Veja quais profissionais atendem crianças e adolescentes.</p></div>
   </li>
 <li class="service">
-    <span aria-hidden="true" class="step">03</span>
     <div><h3>Pediatria</h3><p>Consulte os horários e o que levar para a consulta.</p></div>
-  </li></ol>
+  </li></ol></div>
     </section>
-    <section class="social-section" id="editorial" aria-labelledby="story-title">
-    <div class="social-heading"><div><p class="eyebrow">@clinicacendi</p><h2 id="story-title">Conteúdo para cuidar.</h2><p>Orientações e novidades publicadas pela conta profissional.</p></div>
-    <a class="button glass" href="https://www.instagram.com/clinicacendi/" target="_blank" rel="noreferrer">Conheça nosso Instagram ↗</a></div>
-    <div class="social-grid"><a class="social-tile" href="https://www.instagram.com/reel/DgM4RMKNqFR/" target="_blank" rel="noreferrer">
-    <img src="../assets/gallery-herbario-0.webp" alt="Orientação em endocrinologia · publicação de @clinicacendi" width="562" height="1000" loading="lazy">
-    <span>Orientação em endocrinologia<b aria-hidden="true">↗</b></span></a><a class="social-tile" href="https://www.instagram.com/reel/DfsRNn_gtlo/" target="_blank" rel="noreferrer">
-    <img src="../assets/gallery-herbario-1.webp" alt="Conversa sobre diabetes · publicação de @clinicacendi" width="562" height="1000" loading="lazy">
-    <span>Conversa sobre diabetes<b aria-hidden="true">↗</b></span></a><a class="social-tile" href="https://www.instagram.com/reel/DfaPdVyGZzL/" target="_blank" rel="noreferrer">
-    <img src="../assets/gallery-herbario-2.webp" alt="Saúde metabólica · publicação de @clinicacendi" width="563" height="1000" loading="lazy">
-    <span>Saúde metabólica<b aria-hidden="true">↗</b></span></a><a class="social-tile" href="https://www.instagram.com/reel/DfkcDRdh4KR/" target="_blank" rel="noreferrer">
-    <img src="../assets/gallery-herbario-3.webp" alt="Atualização profissional · publicação de @clinicacendi" width="562" height="1000" loading="lazy">
-    <span>Atualização profissional<b aria-hidden="true">↗</b></span></a></div>
-    <div class="reels-heading"><h2>Conversas em vídeo</h2><p>Assista às publicações originais da equipe.</p></div><div class="reels-grid"><article class="post"><h3>Orientação da Cendi</h3><div class="player"><iframe title="Orientação da Cendi · @clinicacendi" src="https://www.instagram.com/reel/DgM4RMKNqFR/embed/" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></article><article class="post"><h3>Dra. Tatiana Rassi em formação profissional</h3><div class="player"><iframe title="Dra. Tatiana Rassi em formação profissional · @tatianarassiendoped" src="https://www.instagram.com/reel/DPJrO6-Eezt/embed/" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></article></div>
+    <section class="scene clinic-context" id="consultorio" data-scene="context" data-frame="476" aria-labelledby="context-title">
+    <div class="scene-copy">
+      <p class="scene-path">No consultório</p>
+      <h2 id="context-title">Da consulta à educação em diabetes</h2>
+      <p>Além da endocrinologia, o site da Cendi informa atendimento em nutrição, bioimpedância e educação em diabetes. A sala de espera tem um espaço para crianças. O site da clínica também apresenta o perfil da endocrinologista pediátrica Dra. Tatiana Rassi.</p>
+      <div class="context-links"><a href="https://clinicacendi.com.br/sobre-clinica-cendi-goiania-goias.html" rel="noreferrer">Ver estrutura e serviços ↗</a><a href="https://clinicacendi.com.br/dr-tatiana-oliveira-pediatra.html" rel="noreferrer">Conhecer a Dra. Tatiana Rassi ↗</a></div>
+      <div class="clinic-questions"><h3>Dúvidas frequentes</h3>
+    <details><summary>A Cendi tem espaço para crianças?</summary><p>Sim. A clínica informa que uma das salas de espera tem brinquedoteca.</p></details>
+    <details><summary>Onde fica a entrada da clínica?</summary><p>A Cendi ocupa o 19º andar do Buena Vista Office Design, na Av. T-4, no Setor Bueno. A clínica informa que oferece estacionamento próprio.</p></details></div>
+    </div>
   </section>
-    <section class="local" id="local" aria-labelledby="local-title">
-      <div><p class="eyebrow">Goiânia · Como chegar</p><h2 id="local-title">Setor Bueno</h2><address>Av. T-4, 619 · 19º andar, Buena Vista Office Design</address></div>
-      <div class="local-actions"><a class="button map-button" href="https://www.google.com/maps?cid=1725438280517311566" rel="noreferrer">Abrir no Google Maps ↗</a>
-      <a href="https://www.instagram.com/clinicacendi/" rel="noreferrer">Conheça nosso Instagram ↗</a></div>
+    <section class="scene social-section" id="editorial" data-scene="media" data-frame="531" aria-labelledby="story-title">
+    <div class="scene-copy">
+      <div class="social-heading"><p class="scene-path">@clinicacendi</p><h2 id="story-title">Publicações do perfil</h2></div>
+      <section class="video-theater" id="video-theater" aria-labelledby="video-title" hidden>
+        <div class="video-panel"><div class="video-slot"></div>
+          <a class="video-source" target="_blank" rel="noreferrer">Abrir vídeo no Instagram ↗</a>
+        </div>
+        <div class="video-reader"><h3 id="video-title" tabindex="-1"></h3>
+          <p class="video-description"></p>
+          <button class="button glass" type="button" data-stop-video>Fechar vídeo</button>
+        </div>
+      </section>
+      <div class="social-grid"><article class="social-tile" aria-labelledby="media-0">
+      <div class="media-visual">
+        <img src="../assets/gallery-herbario-0.webp" alt="Capa de Orientação em endocrinologia" width="562" height="1000" loading="lazy">
+        <button type="button" data-media="reel" hidden aria-label="Assistir ao Reel · Orientação em endocrinologia">
+          <span aria-hidden="true">▶</span> Assistir ao Reel
+        </button>
+      </div>
+      <div class="media-caption">
+        <h3 id="media-0">Orientação em endocrinologia</h3>
+        <p class="media-description">Publicação da Cendi sobre atendimento e orientação em endocrinologia.</p>
+        <a class="media-source" href="https://www.instagram.com/reel/DgM4RMKNqFR/" target="_blank" rel="noreferrer">Publicação original no Instagram ↗</a>
+      </div>
+    </article><article class="social-tile" aria-labelledby="media-1">
+      <div class="media-visual">
+        <img src="../assets/gallery-herbario-1.webp" alt="Capa de Conversa sobre diabetes" width="562" height="1000" loading="lazy">
+        <button type="button" data-media="reel" hidden aria-label="Assistir ao Reel · Conversa sobre diabetes">
+          <span aria-hidden="true">▶</span> Assistir ao Reel
+        </button>
+      </div>
+      <div class="media-caption">
+        <h3 id="media-1">Conversa sobre diabetes</h3>
+        <p class="media-description">Uma conversa da equipe da Cendi sobre diabetes.</p>
+        <a class="media-source" href="https://www.instagram.com/reel/DfsRNn_gtlo/" target="_blank" rel="noreferrer">Publicação original no Instagram ↗</a>
+      </div>
+    </article><article class="social-tile" aria-labelledby="media-2">
+      <div class="media-visual">
+        <img src="../assets/gallery-herbario-2.webp" alt="Capa de Saúde metabólica" width="563" height="1000" loading="lazy">
+        <button type="button" data-media="reel" hidden aria-label="Assistir ao Reel · Saúde metabólica">
+          <span aria-hidden="true">▶</span> Assistir ao Reel
+        </button>
+      </div>
+      <div class="media-caption">
+        <h3 id="media-2">Saúde metabólica</h3>
+        <p class="media-description">A equipe da Cendi aborda um tema de saúde metabólica.</p>
+        <a class="media-source" href="https://www.instagram.com/reel/DfaPdVyGZzL/" target="_blank" rel="noreferrer">Publicação original no Instagram ↗</a>
+      </div>
+    </article><article class="social-tile" aria-labelledby="media-3">
+      <div class="media-visual">
+        <img src="../assets/gallery-herbario-3.webp" alt="Capa de Atualização profissional" width="562" height="1000" loading="lazy">
+        <button type="button" data-media="reel" hidden aria-label="Assistir ao Reel · Atualização profissional">
+          <span aria-hidden="true">▶</span> Assistir ao Reel
+        </button>
+      </div>
+      <div class="media-caption">
+        <h3 id="media-3">Atualização profissional</h3>
+        <p class="media-description">A Cendi mostra um momento de atualização profissional no congresso ISPAD.</p>
+        <a class="media-source" href="https://www.instagram.com/reel/DfkcDRdh4KR/" target="_blank" rel="noreferrer">Publicação original no Instagram ↗</a>
+      </div>
+    </article></div>
+      <a class="social-profile" href="https://www.instagram.com/clinicacendi/" target="_blank" rel="noreferrer">Conheça nosso Instagram ↗</a>
+    </div>
+    <dialog class="media-dialog" aria-labelledby="media-title">
+      <header><h3 id="media-title"></h3><button type="button" data-close-media aria-label="Fechar visualização">×</button></header>
+      <div class="media-content"></div><a class="dialog-source" target="_blank" rel="noreferrer">Ver publicação no Instagram ↗</a>
+    </dialog>
+  </section>
+    <section class="scene local" id="local" data-scene="visit" data-frame="581" aria-labelledby="local-title">
+      <div class="scene-copy"><p class="scene-path">Planeje sua visita · Goiânia</p><h2 id="local-title">Setor Bueno</h2>
+      <address>Av. T-4, 619 · 19º andar, Buena Vista Office Design</address>
+      <div class="local-actions"><a class="button glow" href="https://www.clinicacendi.com.br/" rel="noreferrer">Conhecer a clínica ↗</a><a class="button glass" href="https://www.google.com/maps?cid=1725438280517311566" rel="noreferrer">Abrir no Google Maps ↗</a></div></div>
     </section>
+    </div>
+  </div>
   </main>
-  <footer><span>Proposta independente para avaliação de design. Para atendimento, use os canais oficiais.</span><a href="../index.html">Outras propostas</a></footer>
+  <footer><span>Proposta independente para avaliação de design. Cenários conceituais e retratos ilustrativos. Para atendimento, use os canais oficiais.</span><a href="../index.html">Outras propostas</a></footer>
 </body>
 </html>
