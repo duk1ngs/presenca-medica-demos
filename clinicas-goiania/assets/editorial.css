@@ -99,11 +99,12 @@ address { font: inherit; margin-top: 12px; }
   .patio .lead { padding:34px 18px 20px; }
   .patio .visual { margin:0 16px 16px; aspect-ratio:2.1; border-radius:60px 0 25px 0; }
   .caderno .visual { width:92%; aspect-ratio:2.2; transform:rotate(1deg); border-width:6px; }
+  .caderno .visual { aspect-ratio:1.55; --image-position:50% 26%; }
   .herbario .hero { padding:28px var(--page-edge); }
   .herbario .lead { padding:0; }
-  .herbario .visual { margin:0; border-radius:70px 70px 2px 2px; aspect-ratio:2; }
+  .herbario .visual { margin:0; border-radius:70px 70px 2px 2px; aspect-ratio:1.55; --image-position:50% 14%; }
   .mare .hero { padding-block:35px 24px; }
-  .mare .visual { height:auto; aspect-ratio:3.2; border-radius:50px 0 50px 0; }
+  .mare .visual { height:auto; aspect-ratio:1.8; border-radius:50px 0 50px 0; --image-position:50% 58%; }
   .iris .visual { width:min(76vw,370px); }
   .journal { gap:22px; }
   .journal .story-copy { position:static; }
