@@ -38,3 +38,47 @@ if ("IntersectionObserver" in window) {
 
 motion.addEventListener("change", syncMotion);
 syncMotion();
+
+const hero = document.querySelector(".hero");
+const cinema = document.querySelector(".cinema");
+const chapters = [...document.querySelectorAll(".chapter")];
+const scenes = [...document.querySelectorAll(".scene-image")];
+let cinemaFrame = 0;
+
+function renderCinema() {
+  cinemaFrame = 0;
+  if (motion.matches) {
+    hero.style.removeProperty("--portrait-y");
+    hero.style.removeProperty("--name-y");
+    scenes.forEach((scene, index) => {
+      scene.style.opacity = index === 0 ? "1" : "0";
+      scene.style.removeProperty("--scene-scale");
+    });
+    return;
+  }
+  const heroBox = hero.getBoundingClientRect();
+  const progress = Math.min(1, Math.max(0, -heroBox.top / heroBox.height));
+  hero.style.setProperty("--portrait-y", progress * 55 + "px");
+  hero.style.setProperty("--name-y", progress * -70 + "px");
+  if (!cinema || !scenes.length) return;
+  let active = 0;
+  chapters.forEach((chapter, index) => {
+    if (chapter.getBoundingClientRect().top < innerHeight * .55) active = index;
+  });
+  const box = chapters[active].getBoundingClientRect();
+  const fraction = Math.min(1, Math.max(0, (innerHeight - box.top) / (innerHeight + box.height)));
+  scenes.forEach((scene, index) => {
+    scene.style.opacity = index === active ? "1" : "0";
+    scene.style.setProperty("--scene-scale", String(1.03 + fraction * .13));
+  });
+}
+
+function requestCinema() {
+  if (!cinemaFrame) cinemaFrame = requestAnimationFrame(renderCinema);
+}
+
+addEventListener("scroll", requestCinema, { passive: true });
+addEventListener("resize", requestCinema, { passive: true });
+motion.addEventListener("change", requestCinema);
+requestCinema();
+
