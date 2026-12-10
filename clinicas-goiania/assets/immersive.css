@@ -168,3 +168,11 @@ html:has(.film-armed) .journey-entry { min-height:144svh; }
 @keyframes signature-title { 0% {opacity:0;transform:translateY(16px)} 42%,100% {opacity:1;transform:none} }
 @media(prefers-reduced-motion:reduce){.site-intro{display:none}}
 .site-intro button:focus-visible { outline:3px solid var(--bone); }
+.maps-reviews { margin-top:clamp(28px,5vw,56px); padding-top:24px; border-top:1px solid #ffffff60; scroll-margin-top:calc(var(--nav-height) + 10px); }
+.maps-reviews h3 { font:650 clamp(1.65rem,3.1vw,3rem)/1.08 var(--display,Georgia),serif; }
+.maps-reviews > p { margin-top:10px; }
+.maps-reviews ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr)); gap:16px; padding:0; margin:18px 0 6px; list-style:none; }
+.maps-reviews li { padding:12px 13px; background:#0a1318b5; text-align:left; border-radius:5px; }
+.review-stars { color:var(--bone); letter-spacing:.12em; }
+.maps-reviews li p { margin-top:4px; font-size:.95rem; }
+.maps-reviews a { display:inline-flex; align-items:center; min-height:44px; font-weight:650; }
