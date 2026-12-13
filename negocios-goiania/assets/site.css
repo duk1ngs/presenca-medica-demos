@@ -34,7 +34,7 @@ button{font:inherit}
 [data-stage-ready] [data-stage]{opacity:1}
 .journey-flow{position:relative;z-index:1}
 .hero{position:relative;text-align:center;--hero-scene-height:max(560px,100svh)}
-.hero-scene{position:relative;display:grid;place-items:center;min-height:var(--hero-scene-height);isolation:isolate;overflow:clip}
+.hero-scene{position:relative;display:grid;place-items:center;min-height:var(--hero-scene-height);isolation:isolate;overflow:clip;--opening-duration:1.6s}
 .hero-scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#100d0c9c,transparent 60%),linear-gradient(0deg,rgb(var(--shade)),transparent 32%)}
 .hero-image{position:absolute;inset:-18px 0;z-index:-2;display:block;width:100%;height:calc(100% + 36px);object-fit:cover;object-position:var(--crop) center}
 .hero-copy{position:relative;z-index:2;align-self:start;width:min(100%,1100px);padding:clamp(96px,17svh,170px) var(--edge) 0}
@@ -54,12 +54,12 @@ html[data-enhanced] .hero-crossing{height:clamp(245px,58svh,575px);background:li
 html[data-enhanced]:not([data-scrolled]) .mast{background:transparent}
 html[data-enhanced]:not([data-scrolled]) .mast:not(:focus-within) :is(.wordmark,nav){opacity:0;pointer-events:none}
 html[data-enhanced] .mast :is(.wordmark,nav){transition:opacity .26s ease-out}
-h1,h2{font-family:var(--font);font-weight:570;letter-spacing:-.06em;line-height:1.02;text-wrap:balance}
-h1{font-size:clamp(2.9rem,7.25vw,7.15rem);max-width:16ch;margin-inline:auto;text-shadow:0 0 38px rgb(255 215 161 / .13),0 2px 12px #0504038c}
+h1,h2,.intro-mark{font-family:var(--font);font-weight:570;letter-spacing:-.06em;line-height:1.02;text-wrap:balance}
+h1,.intro-mark{font-size:clamp(2.9rem,7.25vw,7.15rem);max-width:16ch;margin-inline:auto;text-shadow:0 0 38px rgb(255 215 161 / .13),0 2px 12px #0504038c}
 h2{font-size:clamp(2.25rem,5.1vw,4.65rem);max-width:22ch;margin-inline:auto}
-[data-brand=rj] h1{max-width:14ch;font-weight:680}
-[data-brand=farasi] h1{max-width:13ch;letter-spacing:-.08em;font-weight:660}
-[data-brand=casa] h1{font-weight:505;max-width:14ch}
+[data-brand=rj] :is(h1,.intro-mark){max-width:14ch;font-weight:680}
+[data-brand=farasi] :is(h1,.intro-mark){max-width:13ch;letter-spacing:-.08em;font-weight:660}
+[data-brand=casa] :is(h1,.intro-mark){font-weight:505;max-width:14ch}
 .actions{display:flex;gap:10px 15px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:25px}
 .primary,.secondary,.gallery-controls button{
  display:inline-flex;align-items:center;justify-content:center;gap:.55em;padding:10px 17px;min-height:46px;
@@ -71,17 +71,29 @@ h2{font-size:clamp(2.25rem,5.1vw,4.65rem);max-width:22ch;margin-inline:auto}
 .primary:hover{box-shadow:0 7px 34px color-mix(in srgb,var(--accent) 42%,transparent)}
 .primary:hover,.secondary:hover{transform:translateY(-2px)}
 .primary:active,.secondary:active{transform:translateY(1px)}
-.intro-plate{position:absolute;z-index:3;inset:0;overflow:hidden;pointer-events:none;animation:opening-exposure 1.2s both}
+.intro-plate{position:absolute;z-index:3;inset:0;display:grid;place-items:center;padding-inline:var(--edge);overflow:hidden;
+ pointer-events:none;animation:opening-exposure var(--opening-duration) both}
 .intro-plate[hidden]{display:none}
 .intro-picture,.intro-picture img{display:block;width:100%;height:100%}
-.intro-picture img{object-fit:cover;object-position:var(--crop) center;animation:opening-camera 1.2s cubic-bezier(.25,.56,.31,1) both}
-.intro-plate::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(var(--shade) / .82),transparent 52%,#11100b4a)}
-[data-brand=lottus] .intro-plate{--opening-offset:-3%}
-[data-brand=rj] .intro-plate{--opening-offset:3.5%}
-[data-brand=farasi] .intro-plate{--opening-offset:-2%}
-[data-brand=casa] .intro-plate{--opening-offset:1%}
-@keyframes opening-exposure{0%{opacity:0}13%,43%{opacity:1}100%{opacity:0}}
+.intro-picture{position:absolute;inset:0;opacity:0;transition:opacity .22s ease-out}
+.intro-plate[data-photo-ready] .intro-picture{opacity:1}
+.intro-picture img{object-fit:cover;object-position:var(--crop) center;animation:opening-camera var(--opening-duration) cubic-bezier(.25,.56,.31,1) both}
+.intro-plate::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#100c098e,transparent 95%),linear-gradient(0deg,rgb(var(--shade) / .73),#14120e22 77%)}
+.intro-mark{z-index:1;position:relative;padding:.1em .12em;color:var(--accent);text-wrap:balance;overflow-wrap:break-word;
+ animation:opening-mark var(--opening-duration) cubic-bezier(.22,.68,.30,1) both}
+.hero-scene:has(.intro-plate[data-state=playing]) .hero-copy{animation:opening-title-return var(--opening-duration) both}
+[data-brand=lottus] .intro-plate{--opening-offset:-3%;--opening-mask:polygon(0 100%,100% 67%,100% 100%,0 100%)}
+[data-brand=rj] .intro-plate{--opening-offset:3.5%;--opening-mask:polygon(0 0,9% 0,0 100%,0 100%);--mark-y:0px;--mark-x:-12px}
+[data-brand=farasi] .intro-plate{--opening-offset:-2%;--opening-mask:polygon(0 72%,100% 72%,100% 100%,0 100%);--mark-y:12px}
+[data-brand=casa] .intro-plate{--opening-offset:1%;--opening-mask:polygon(45% 0,55% 0,55% 100%,45% 100%);--mark-y:5px}
+@keyframes opening-exposure{0%{opacity:0}10%,68%{opacity:1}100%{opacity:0}}
 @keyframes opening-camera{from{transform:translateX(var(--opening-offset,0%)) scale(1.14)}to{transform:translateX(0) scale(1.025)}}
+@keyframes opening-mark{
+ 0%{opacity:0;clip-path:var(--opening-mask);transform:translate(var(--mark-x,0px),var(--mark-y,18px))}
+ 29%,67%{opacity:1;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transform:translate(0)}
+ 86%,100%{opacity:0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transform:translateY(-5px)}
+}
+@keyframes opening-title-return{0%,76%{opacity:0}100%{opacity:1}}
 
 .section{position:relative;padding:clamp(70px,12vh,135px) var(--edge);scroll-margin-top:calc(var(--nav-height) - 26px);display:grid;align-items:center}
 .inner{width:min(100%,1120px);margin-inline:auto}
@@ -155,7 +167,7 @@ h2{font-size:clamp(2.25rem,5.1vw,4.65rem);max-width:22ch;margin-inline:auto}
  .hero{--hero-scene-height:max(530px,100svh)}
  .hero-portrait{width:min(100%,530px);height:62svh}
  .hero-copy{padding-top:clamp(86px,14svh,126px)}
- h1{font-size:clamp(2.3rem,10.25vw,3.8rem)}
+ h1,.intro-mark{font-size:clamp(2.3rem,10.25vw,3.8rem)}
  .section{padding-block:70px}
  .services,.reviews,.visit{min-height:0}
  .review-list,.visit dl{grid-template-columns:1fr;gap:18px}
