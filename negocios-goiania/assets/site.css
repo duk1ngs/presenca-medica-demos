@@ -39,14 +39,13 @@ button{font:inherit}
 [data-stage-ready] .hero-image{opacity:0}
 .hero-copy{position:relative;z-index:2;align-self:center;width:min(100%,1100px);padding:var(--nav-height) var(--edge)}
 .hero:has(.hero-portrait) .hero-copy{align-self:start;padding-top:clamp(104px,18svh,170px)}
-.hero-portrait{position:absolute;z-index:1;inset:auto 0 0;justify-self:center;width:min(88%,640px);height:min(68svh,740px);pointer-events:none}
-.hero-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 33%;opacity:var(--portrait-visible,1);
- mask-image:linear-gradient(0deg,transparent,#000 18% 83%,transparent),radial-gradient(ellipse 52% 57% at 50% 51%,#000 55%,#000a 79%,transparent 100%);
- mask-composite:intersect}
+.hero-portrait{position:absolute;z-index:1;inset:auto 0 0;justify-self:center;width:min(94%,680px);height:min(67svh,740px);pointer-events:none}
+.hero-portrait img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;opacity:var(--portrait-visible,1);
+ filter:drop-shadow(0 14px 36px #0b090867);mask-image:linear-gradient(0deg,transparent var(--portrait-fade-start,0%),#000 var(--portrait-fade,13%))}
+[data-brand=rj] .hero-portrait img{--portrait-fade-start:13%;--portrait-fade:27%}
+html[data-enhanced] .hero-portrait:not([data-revealed]){opacity:0}
 .hero-crossing{height:0}
 html[data-enhanced] .hero-crossing{height:clamp(256px,68svh,640px);background:linear-gradient(180deg,rgb(var(--shade)),transparent 26%,transparent 53%,rgb(var(--shade) / .55))}
-.hero-scroll{position:absolute;z-index:3;bottom:clamp(15px,4svh,38px);display:grid;place-items:center;width:49px;height:49px;border-radius:50%;border:1px solid #fff3df7d;background:#120e0b61;backdrop-filter:blur(9px);text-decoration:none;font-size:1.35rem}
-.hero-scroll:hover{background:#120e0bdb}
 html[data-enhanced]:not([data-scrolled]) .mast{background:transparent}
 html[data-enhanced]:not([data-scrolled]) .mast:not(:focus-within) :is(.wordmark,nav){opacity:0;pointer-events:none}
 html[data-enhanced] .mast :is(.wordmark,nav){transition:opacity .26s ease-out}
@@ -77,6 +76,8 @@ h2{font-size:clamp(2.25rem,5.2vw,5.2rem);max-width:20ch;margin-inline:auto}
 .section-heading p,.section-heading .source{margin:16px auto 0;max-width:62ch;color:var(--sub)}
 .section-heading .source{display:inline-flex;align-items:center;min-height:44px}
 .services{min-height:84svh;background:linear-gradient(rgb(var(--shade) / .55),rgb(var(--shade) / .89) 16%,rgb(var(--shade) / .74) 61%,rgb(var(--shade) / .88))}
+[data-service-content]{transition:opacity .48s ease-out, transform .48s cubic-bezier(.22,.72,.24,1)}
+[data-service-content][inert]{visibility:hidden;opacity:0;transform:translateY(16px)}
 .service-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(22px,4vw,62px);list-style:none;margin:0;padding:0}
 .service-list li{border-top:1px solid var(--line);padding-top:16px}
 .service-list h3,.media-card h3{font:620 clamp(1.26rem,2.15vw,1.68rem)/1.18 var(--font)}
@@ -131,8 +132,7 @@ h2{font-size:clamp(2.25rem,5.2vw,5.2rem);max-width:20ch;margin-inline:auto}
  .mast nav{justify-content:center;gap:0 clamp(10px,3.4vw,22px)}
  .mast nav a{font-size:clamp(.78rem,3.5vw,.9rem)}
  .hero{min-height:max(530px,100svh)}
- .hero-portrait{width:min(94%,480px);height:63svh}
- .hero-portrait img{object-position:50% 34%}
+ .hero-portrait{width:min(100%,530px);height:62svh}
  .hero:has(.hero-portrait) .hero-copy{padding-top:clamp(88px,14svh,125px)}
  h1{font-size:clamp(2.3rem,10.25vw,3.8rem)}
  .section{padding-block:70px}
@@ -145,5 +145,7 @@ h2{font-size:clamp(2.25rem,5.2vw,5.2rem);max-width:20ch;margin-inline:auto}
  *,*::before,*::after{animation:none!important;transition:none!important}
  .intro-film,.journey-stage [data-stage]{display:none}
  html[data-enhanced] .hero-crossing{height:0}
+ html[data-enhanced] .hero-portrait:not([data-revealed]){opacity:1}
+ [data-service-content][inert]{visibility:visible;opacity:1;transform:none}
 }
 @media(forced-colors:active){.primary,.secondary{border:1px solid ButtonText}.hero,.section{background:Canvas;color:CanvasText}}
