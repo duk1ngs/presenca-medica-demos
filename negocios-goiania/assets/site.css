@@ -38,7 +38,7 @@ button{font:inherit}
 .hero-scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#100d0c9c,transparent 60%),linear-gradient(0deg,rgb(var(--shade)),transparent 32%)}
 .hero-image{position:absolute;inset:-18px 0;z-index:-2;display:block;width:100%;height:calc(100% + 36px);object-fit:cover;object-position:var(--crop) center}
 .hero-copy{position:relative;z-index:2;align-self:start;width:min(100%,1100px);padding:clamp(96px,17svh,170px) var(--edge) 0}
-.hero-portrait{position:absolute;z-index:1;inset:auto 0 -12px;justify-self:center;width:min(95%,670px);height:min(66svh,720px);pointer-events:none;transform-origin:center bottom}
+.hero-portrait{position:absolute;z-index:1;inset:auto auto -12px 50%;translate:-50% 0;width:min(95%,670px);height:min(66svh,720px);pointer-events:none;transform-origin:center bottom}
 .hero-portrait img{position:absolute;left:50%;bottom:0;translate:-50% 0;display:block;width:auto;height:auto;max-width:100%;max-height:100%;
  filter:drop-shadow(0 16px 40px #0b090858);mask-image:linear-gradient(0deg,transparent,#000 18%),linear-gradient(90deg,transparent,#000 5% 95%,transparent);mask-composite:intersect}
 @media(prefers-reduced-motion:no-preference){
