@@ -1,0 +1,12 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Painel • Manel Barber</title><link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="night.css"><script defer src="painel.js"></script></head>
+<body class="admin"><main><a href="./">← Voltar ao site</a><h1>Agenda <em>Manel</em></h1>
+<form id="login"><h3>Área do barbeiro</h3><p>Use a chave privada para gerenciar os horários.</p><label>Chave de acesso<input type="password" id="key" required autocomplete="current-password"></label><button class="cta">Entrar</button></form>
+<p id="alert" role="status"></p>
+<section id="desk" hidden><div class="tools"><strong id="label"></strong><button id="exit">Sair</button></div>
+<div class="days"><button id="prev" aria-label="Dia anterior">←</button><input type="date" id="day" aria-label="Dia da agenda"><button id="next" aria-label="Próximo dia">→</button><button id="now">Hoje</button></div>
+<h3 id="totals"></h3><p id="help"></p><div id="visits"></div>
+<h3>Horários livres</h3><p>Escolha um horário para bloquear ou cadastrar um atendimento.</p><div id="slots"></div>
+<form id="manual" hidden><h3 id="chosen"></h3><label>Serviço<select id="svc"><option>Corte</option><option>Barba</option><option>Corte e barba</option><option>Sobrancelha</option><option>Corte e sobrancelha</option></select></label>
+<div id="details"><label>Nome<input id="customer" maxlength="60"></label><label>WhatsApp com DDD<input type="tel" id="mobile" maxlength="16"></label></div>
+<button class="cta" id="add">Reservar</button> <button type="button" id="block">Bloquear horário</button></form>
+<details><summary>Configuração da agenda</summary><p>De segunda a sábado, das 9h às 12h e das 14h às 19h. Cada atendimento ocupa 30 minutos. As agendas de teste e de produção são separadas. Mudar de modo altera a agenda visível para todos e preserva os registros reais.</p><button id="switch"></button></details></section></main></body></html>
