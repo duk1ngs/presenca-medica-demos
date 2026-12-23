@@ -62,3 +62,19 @@ h1{font-size:clamp(42px,13vw,98px);margin:.25em auto .3em}.intro{padding:0}
 .cta.send:enabled{background:#1858ec;color:#fff}.cta.send:enabled:hover{background:#326fff}.booking h2{letter-spacing:-.01em}#personal label{display:block}
 @media(max-aspect-ratio:4/5){.screen{width:min(92vw,51svh)}.screen canvas{aspect-ratio:5/8}}#request h3{margin-bottom:20px}.admin #slots button[aria-pressed=true]{border-color:#afc6ff}
 .send:disabled{transition:none}.admin .days button{flex:none}.admin #day{max-width:240px}@media(max-aspect-ratio:4/5){dialog:not(.social){width:min(95vw,50svh)}}
+
+.public-hours{margin:20px 0;color:#c2cce2}.public-hours summary{cursor:pointer;font-weight:700}.public-hours ul{padding-left:18px;line-height:1.8}
+#service-note{display:block;color:#a9c9ff}
+.admin #svc,.admin #entry{max-width:520px}
+.admin #settings-form{max-width:none;margin-top:20px}
+#office-hours,#service-catalog{display:grid;gap:12px;margin-bottom:20px}
+#office-hours fieldset,.service-edit{padding:12px 16px;border:1px solid var(--line);border-radius:6px}
+#office-hours legend{padding:0 7px}
+.interval,.service-edit{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.interval button{margin-bottom:12px}.add-interval{margin:10px 0 4px}
+.service-edit{grid-template-columns:minmax(12rem,2fr) 1fr 1fr auto;align-items:center}
+.enabled-service{font-weight:500;margin:11px 0}.enabled-service input{accent-color:#649dff}
+.save-settings{margin-top:22px;display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.save-settings p{margin:0;color:#add2ff}
+@media(max-width:700px){.service-edit{grid-template-columns:1fr 1fr}.service-edit label:first-child,.enabled-service{grid-column:1/-1}.service-edit label{min-width:0}}
+@media(max-width:410px){.interval{grid-template-columns:1fr 1fr}.interval button{justify-self:start;grid-column:1/-1;margin-bottom:8px}}
