@@ -122,3 +122,9 @@ h1{font-size:clamp(42px,13vw,98px);margin:.25em auto .3em}.intro{padding:0}
   .pager{font-size:11px}
   .pager button{width:22px}
 }
+#public-prices{margin-top:18px;padding:14px 16px;background:#101a2b;border:1px solid #2d4267;border-radius:9px}
+#price-title{font-size:clamp(16px,2vw,23px)}
+#public-prices dl{margin:9px 0 0}
+#public-prices dl div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-top:1px solid #ffffff20;padding:8px 0;font-size:.89rem}
+#public-prices dl div:last-child{padding-bottom:0}
+#public-prices dd{margin:0;white-space:nowrap;font-weight:700;color:#acc9ff}
