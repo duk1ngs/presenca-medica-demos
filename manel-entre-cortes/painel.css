@@ -21,7 +21,6 @@
 .panel-box{min-width:0;padding:18px;border:1px solid #293950;border-radius:13px;background:#0b111c}
 .revenue{grid-column:2;grid-row:1}
 .day-agenda{grid-column:1;grid-row:1/span 2}
-.agenda-tools{grid-column:2;grid-row:2}
 .panel-heading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
 #agenda-title,#revenue-title{font-size:clamp(23px,3.4vw,34px);margin:0;color:#f5f7ff}
 .revenue-values{display:grid;gap:10px;margin-top:16px}
@@ -30,14 +29,10 @@
 .revenue-values strong{font-size:clamp(20px,3vw,30px);font-variant-numeric:tabular-nums;color:#8de2b9}
 #expected{color:#a9c8ff}
 #missing-prices,#help{font-size:13px;margin-top:12px}
-.admin .agenda-tools>details,.admin #service-revenue{margin:0;padding:12px 0;border-top:1px solid #2a394f}
 .admin #service-revenue{margin-top:12px}
 #service-revenue ul{list-style:none;padding:0;margin:10px 0 0}
 #service-revenue li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;font-size:.88rem}
 #service-revenue li strong{white-space:nowrap}
-.admin .agenda-tools>details:first-child{border-top:0;padding-top:0}
-.agenda-tools summary{font-weight:700}
-.agenda-tools label:first-of-type{display:block;margin-top:12px}
 #totals{margin:0}
 @media(max-width:760px){
  .dashboard{grid-template-columns:minmax(0,1fr);gap:12px}
@@ -48,3 +43,83 @@
 }
 .admin .agenda-toolbar .days input{width:133px;min-width:115px;flex:0 1 133px}
 @media(min-width:761px){.dashboard{grid-template-rows:auto 1fr}}
+.admin main{width:min(100%,1320px);max-width:1320px;padding:28px clamp(14px,3vw,42px)}
+.panel-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.admin .panel-top h1{font-size:clamp(32px,4.4vw,54px);margin:0}
+.panel-top a{font-size:14px;color:#b7c6dd;white-space:nowrap}
+#desk .tools{padding-bottom:16px;border-bottom:1px solid #253147}
+.workspace{display:grid;grid-template-columns:224px minmax(0,1fr);gap:24px;align-items:start;margin-top:20px;scroll-margin:15px}
+.admin .panel-menu{display:grid;position:sticky;top:16px;gap:6px;background:#080b11;border:1px solid #232d3a;border-radius:13px;padding:10px}
+.admin .panel-menu button:not(.cta){display:flex;align-items:center;gap:12px;min-height:54px;text-align:left;line-height:1.35;font-size:14px;font-weight:600;border:1px solid transparent;border-radius:8px;color:#c4cbda;padding:10px 12px}
+.panel-menu svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.admin .panel-menu button:not(.cta):hover{background:#141d2b;color:white}
+.admin .panel-menu button[aria-pressed=true]:not(.cta){color:#ecf4ff;background:#142b4d;border-color:#2f5686}
+.panel-menu button[aria-pressed=true] svg{color:#83b7ff}
+.workspace-page:not(#daily){padding:clamp(16px,3vw,32px);min-height:280px}
+.workspace-page h2{font-size:clamp(24px,3vw,36px);margin:0 0 20px}
+#daily .agenda-toolbar{margin-top:0}
+.dashboard{grid-template-columns:minmax(0,1.6fr) minmax(235px,1fr)}
+#settings-form{background:transparent;border:0;padding:0;box-shadow:none}
+#settings-form h3{font-size:24px}
+#settings-form p{max-width:64ch;font-size:14px;line-height:1.55}
+#office-hours,#service-catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#office-hours fieldset,.service-edit{min-width:0;background:#101827;padding:14px 16px;border-radius:10px}
+#office-hours legend{font-weight:700;color:#b9d6ff}
+.interval,.service-edit{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.interval label,.service-edit label{min-width:0;font-size:14px}
+.interval input,.service-edit input{min-width:0;margin-bottom:4px}
+.interval button,.service-edit label:first-child,.enabled-service,.service-edit button{grid-column:1/-1}
+.interval button{justify-self:start;margin-bottom:10px}
+#settings-form .save-settings{border-top:1px solid #2f3c50;padding-top:18px}
+#add-visit #entry,#add-visit #svc{max-width:none}
+#add-visit #manual{max-width:none;margin-top:16px}
+#add-visit #slots{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+#recent .recent-list{display:grid;gap:10px}
+#mode-status{color:#8fbdff}
+#mode #listening{margin-top:28px;padding-top:18px;border-top:1px solid #293950}
+.admin .agenda-toolbar .days input{width:135px;min-width:115px;flex:0 1 135px}
+@media(max-width:1040px){
+ .dashboard{grid-template-columns:1fr}
+ .dashboard>*{grid-column:auto;grid-row:auto}
+ .revenue-values{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #office-hours,#service-catalog{grid-template-columns:1fr}
+}
+@media(max-width:800px){
+ .workspace{grid-template-columns:1fr;gap:16px}
+ .admin .panel-menu{position:static;grid-template-columns:repeat(2,minmax(0,1fr));padding:7px}
+ .admin .panel-menu button:not(.cta){gap:8px;font-size:13px;padding:9px 7px}
+ .panel-menu button:first-child{grid-column:1/-1}
+ .panel-top a{font-size:12px}
+ .admin .agenda-toolbar .days{gap:5px}
+ .admin .agenda-toolbar .days button{padding-inline:7px}
+ .admin .agenda-toolbar .days input{min-width:110px}
+ .workspace-page .agenda-toolbar{margin-top:0}
+ .workspace-page .agenda-toolbar p{font-size:14px}
+ .admin #add-visit #manual{padding:14px}
+}
+@media(max-width:420px){
+ .admin .panel-menu button:not(.cta){font-size:12px;gap:6px}
+ .panel-menu svg{width:16px;height:16px}
+ .admin .workspace-page .days{width:100%}
+ .admin .agenda-toolbar .days input{flex:1 1 110px}
+ #office-hours fieldset,.service-edit{padding:12px}
+ .interval,.service-edit{gap:10px}
+ .interval input{font-size:13px;padding:6px}
+ .revenue-values strong{font-size:18px}
+}
+@media(max-width:360px){
+ .admin .panel-menu button:not(.cta){flex-direction:column;text-align:center;justify-content:center}
+ .admin .panel-menu button:first-child:not(.cta){flex-direction:row}
+ .admin .agenda-toolbar .days button{padding-inline:5px;font-size:13px}
+ .admin .agenda-toolbar .days input{font-size:13px}
+ .admin #add-visit .days{flex-wrap:wrap}
+}
+.admin .panel-menu button:not(.cta){justify-content:flex-start}
+.settings-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.settings-title h2{margin-bottom:0}
+.settings-title a{color:#a5c9ff;font-weight:600;font-size:14px;min-height:42px}
+#catalog-title{scroll-margin-top:24px}
+@media(min-width:1130px){
+ .interval{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+ .interval button{grid-column:auto;margin-bottom:5px}
+}
