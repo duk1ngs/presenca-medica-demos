@@ -14,3 +14,37 @@
 #visits .visit-editor p:empty{display:none}
 
 
+.admin main{width:min(100% - 32px,1120px);margin-inline:auto}
+.agenda-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin:18px 0}
+.agenda-toolbar #agenda-date{margin:4px 0}
+.dashboard{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(245px,1fr);gap:16px;align-items:start}
+.panel-box{min-width:0;padding:18px;border:1px solid #293950;border-radius:13px;background:#0b111c}
+.revenue{grid-column:2;grid-row:1}
+.day-agenda{grid-column:1;grid-row:1/span 2}
+.agenda-tools{grid-column:2;grid-row:2}
+.panel-heading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+#agenda-title,#revenue-title{font-size:clamp(23px,3.4vw,34px);margin:0;color:#f5f7ff}
+.revenue-values{display:grid;gap:10px;margin-top:16px}
+.revenue-values div{display:grid;gap:5px;background:#111e30;border-radius:8px;padding:12px}
+.revenue-values span,.revenue-values small{color:#c5d2e9;font-size:.82rem}
+.revenue-values strong{font-size:clamp(20px,3vw,30px);font-variant-numeric:tabular-nums;color:#8de2b9}
+#expected{color:#a9c8ff}
+#missing-prices,#help{font-size:13px;margin-top:12px}
+.admin .agenda-tools>details,.admin #service-revenue{margin:0;padding:12px 0;border-top:1px solid #2a394f}
+.admin #service-revenue{margin-top:12px}
+#service-revenue ul{list-style:none;padding:0;margin:10px 0 0}
+#service-revenue li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;font-size:.88rem}
+#service-revenue li strong{white-space:nowrap}
+.admin .agenda-tools>details:first-child{border-top:0;padding-top:0}
+.agenda-tools summary{font-weight:700}
+.agenda-tools label:first-of-type{display:block;margin-top:12px}
+#totals{margin:0}
+@media(max-width:760px){
+ .dashboard{grid-template-columns:minmax(0,1fr);gap:12px}
+ .dashboard>*{grid-column:auto;grid-row:auto}
+ .revenue-values{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .panel-box{padding:13px}
+ .agenda-toolbar .days{max-width:100%}
+}
+.admin .agenda-toolbar .days input{width:133px;min-width:115px;flex:0 1 133px}
+@media(min-width:761px){.dashboard{grid-template-rows:auto 1fr}}

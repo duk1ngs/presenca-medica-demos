@@ -1,20 +1,31 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Painel • Manel Barber</title><link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="night.css?v=5"><link rel="stylesheet" href="painel.css?v=7"><script defer src="painel.js?v=7"></script></head>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Painel • Manel Barber</title><link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="night.css?v=5"><link rel="stylesheet" href="painel.css?v=8"><script defer src="painel.js?v=8"></script></head>
 <body class="admin"><main><a href="./">← Voltar ao site</a><h1>Agenda <em>Manel</em></h1>
-<form id="login"><h3>Área do barbeiro</h3><p>Use a chave privada para gerenciar os horários.</p><label>Chave de acesso<input type="password" id="key" required autocomplete="current-password"></label><button class="cta">Entrar</button></form>
+<form id="login"><h3>Área privada do Manel</h3><p>Entre com a chave privada para ver clientes, reservas e valores.</p><label>Chave de acesso<input type="password" id="key" required autocomplete="current-password"></label><button class="cta">Entrar</button></form>
 <p id="alert" role="status"></p>
 <section id="desk" hidden><div class="tools"><strong id="label"></strong><button id="exit">Sair</button></div>
 <div id="notice" aria-live="polite" hidden></div>
-<div class="days"><button id="prev" aria-label="Dia anterior">←</button><input type="date" id="day" aria-label="Dia da agenda"><button id="next" aria-label="Próximo dia">→</button><button id="now">Hoje</button></div>
-<section class="day-agenda" aria-labelledby="agenda-title"><h2 id="agenda-title">Agenda do dia</h2><p id="agenda-date"></p><strong id="totals" aria-live="polite"></strong><div id="visits"></div></section>
-<p id="listening">Avisos de novas reservas enquanto o painel estiver aberto. <button type="button" id="sound" aria-pressed="true">Som ligado</button></p>
-<details id="recent"><summary>Reservas recentes</summary><div></div></details>
-<p id="help"></p>
-<h3>Adicionar atendimento ou bloqueio</h3>
+<div class="agenda-toolbar"><div class="days"><button id="prev" aria-label="Dia anterior">←</button><input type="date" id="day" aria-label="Dia da agenda"><button id="next" aria-label="Próximo dia">→</button><button id="now">Hoje</button></div><p id="agenda-date"></p></div>
+<div class="dashboard">
+<aside class="panel-box revenue" aria-labelledby="revenue-title">
+<h2 id="revenue-title">Resumo do dia</h2>
+<div class="revenue-values">
+<div><span>Serviços realizados</span><strong id="earned"></strong><small id="finished-count"></small></div>
+<div><span>Previsão restante</span><strong id="expected"></strong><small id="pending-count"></small></div>
+</div>
+<p id="missing-prices" hidden></p>
+<details id="service-revenue" hidden><summary>Realizado por serviço</summary><ul></ul></details>
+</aside>
+<section class="panel-box day-agenda" aria-labelledby="agenda-title">
+<div class="panel-heading"><h2 id="agenda-title">Agenda do dia</h2><strong id="totals" aria-live="polite"></strong></div>
+<div id="visits"></div></section>
+<section class="panel-box agenda-tools" aria-label="Gerenciar a agenda">
+<details id="add-visit"><summary>Adicionar atendimento ou bloqueio</summary>
 <label>Tipo<select id="entry"><option value="manual">Atendimento</option><option value="block">Bloqueio de 30 minutos</option></select></label>
 <label id="entry-service">Serviço<select id="svc"></select></label>
-<p>Selecione um dos horários disponíveis.</p><div id="slots"></div>
+<p>Selecione um horário disponível.</p><div id="slots"></div>
 <form id="manual" hidden><h3 id="chosen"></h3><div id="details"><label>Nome<input id="customer" maxlength="60"></label><label>WhatsApp com DDD<input type="tel" id="mobile" maxlength="16"></label></div>
-<button class="cta" id="add">Reservar</button></form>
+<button class="cta" id="add">Reservar</button></form></details>
+<details id="recent"><summary>Reservas recentes</summary><div></div></details>
 <details id="settings"><summary>Expediente e serviços</summary>
 <form id="settings-form">
 <h3>Horário de funcionamento</h3><p>Adicione uma faixa por turno. Para fechar em um dia, deixe-o sem faixas.</p>
@@ -23,4 +34,6 @@
 <div id="service-catalog"></div><button id="add-service" type="button">Adicionar serviço</button>
 <div class="save-settings"><button class="cta" type="submit">Salvar configuração</button><p id="settings-status" role="status"></p></div>
 </form></details>
-<details><summary>Modo da agenda</summary><p>As agendas de teste e de produção são separadas. A troca de modo preserva os registros reais.</p><button id="switch"></button></details></section></main></body></html>
+<details><summary>Modo da agenda</summary><p>As agendas de teste e de produção são separadas. A troca de modo preserva os registros reais.</p><button id="switch"></button></details>
+<p id="listening">Avisos no painel <button type="button" id="sound" aria-pressed="true">Som ligado</button></p>
+<p id="help"></p></section></div></section></main></body></html>
