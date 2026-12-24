@@ -1,0 +1,16 @@
+#agenda-title{font-size:clamp(28px,5vw,42px);margin-top:24px}
+#agenda-date{margin:9px 0}
+#totals{display:inline-block;margin:0 0 12px;color:#a9c8ff}
+#visits .visit{align-items:start;background:#0e1625;border:1px solid #2a394f;border-radius:12px;margin:10px 0;padding:16px}
+#visits .visit-info{flex:1 1 280px}
+.visit time{color:#91bcff;font-size:1.15rem;font-variant-numeric:tabular-nums;font-weight:750}
+.visit h4{margin:4px 0 8px;font-size:1.15rem}
+#visits .visit-price{color:#8de2b9;font-size:1rem;font-weight:700}
+.visit small{display:block;margin:8px 0;color:#a8b7d0}
+.visit-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#visits .visit-editor form{padding:12px;margin-top:9px;box-shadow:none}
+#visits .visit-editor .cta{min-height:42px;padding-inline:15px}
+#visits .visit-editor input{margin-top:5px}
+#visits .visit-editor p:empty{display:none}
+
+
