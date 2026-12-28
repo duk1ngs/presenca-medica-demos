@@ -363,3 +363,12 @@ h1,h2,.service-copy h3,.craft-copy h3{letter-spacing:-.033em}
 .hero-portrait img{filter:saturate(.88) contrast(.97) drop-shadow(0 16px 32px #09070655)}
 [data-service-cinema] .service-stage::before{background:linear-gradient(95deg,rgb(var(--shade)/.57),rgb(var(--shade)/.26) 52%,rgb(var(--shade)/.47))}
 .service-stage:has([data-reading] h2)::before{background:linear-gradient(100deg,rgb(var(--shade)/.78),rgb(var(--shade)/.24))}
+
+.service-stage[data-walk] .atelier{position:absolute;inset:0;width:100%;height:100%;mask-image:none;overflow:hidden;pointer-events:none}
+.service-stage[data-walk] .atelier canvas{mask-image:none;filter:none}
+.service-stage[data-walk] .atelier:after{content:"";position:absolute;inset:0;background:linear-gradient(#0a09084d,transparent 19%,transparent 68%,rgb(var(--shade)/.47))}
+.service-stage[data-walk] .service-chapter:first-of-type{isolation:isolate}
+.service-stage[data-walk] .service-chapter:has(h2):after{position:absolute;content:"";inset:0;z-index:-1;opacity:var(--chapter-opacity,0);background:linear-gradient(90deg,#0a0b0cce,#0a0b0c37)}
+@media(max-width:919px){
+ .service-stage[data-walk] .service-chapter:has(h3)::after{background:linear-gradient(transparent calc(var(--line) - 13svh),rgb(var(--shade)/.92) calc(var(--line) + 5svh),rgb(var(--shade)/.86))}
+}
