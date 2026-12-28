@@ -353,3 +353,13 @@ h1,h2,.service-copy h3,.craft-copy h3{letter-spacing:-.033em}
  .service-copy:has(h2){width:96%}
  [data-walk] .service-chapter:has(h3)::after{background:linear-gradient(transparent calc(var(--line) - 17svh),rgb(var(--shade)/.87) var(--line),rgb(var(--shade)/.65))}
 }
+
+[data-brand=lottus]{--crop:42%}
+[data-brand=rj]{--crop:41.6%}
+[data-brand=farasi]{--crop:61.5%}
+[data-brand=casa]{--crop:47.5%}
+.hero-scene::before{background:linear-gradient(180deg,#100e0c9c,#100e0c40 43%,transparent 67%),linear-gradient(0deg,rgb(var(--shade)),transparent 28%)}
+.intro-picture img{object-position:var(--crop) center}
+.hero-portrait img{filter:saturate(.88) contrast(.97) drop-shadow(0 16px 32px #09070655)}
+[data-service-cinema] .service-stage::before{background:linear-gradient(95deg,rgb(var(--shade)/.57),rgb(var(--shade)/.26) 52%,rgb(var(--shade)/.47))}
+.service-stage:has([data-reading] h2)::before{background:linear-gradient(100deg,rgb(var(--shade)/.78),rgb(var(--shade)/.24))}
