@@ -332,3 +332,24 @@ h1,h2,.service-copy h3,.craft-copy h3{letter-spacing:-.033em}
  [data-walk] .service-copy h3{font-size:clamp(1.55rem,7.65vw,2.8rem)}
  .craft-copy{width:100%}
 }
+.depth-film{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+[data-stage-ready] [data-depth] .depth-film{opacity:1}
+[data-depth] [data-stage]{visibility:hidden}
+.journey-stage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#09080766,transparent 28%,transparent 58%,rgb(var(--shade)/.49))}
+.review-source,.gallery-credit,.service-copy,.review-meta{text-align:left}
+.review-source{grid-column:1/-1}
+.service-copy:has(h2){width:min(88%,1080px);margin-inline:auto}
+.service-copy h2{margin:0;max-width:17ch}
+.service-stage:has([data-reading] h2) .service-copy h2{color:var(--scene-ink)}
+[data-service-cinema] .service-stage::before{background:linear-gradient(95deg,rgb(var(--shade)/.43),rgb(var(--shade)/.12) 52%,rgb(var(--shade)/.38))}
+[data-walk] .atelier canvas{filter:drop-shadow(0 15px 18px #0005)}
+[data-walk] .service-copy h3:after{margin-inline:0}
+@media(min-width:920px) and (min-height:600px){
+ [data-walk] .service-chapter:has(h3)::after{inset:-5% -12% -5% -55%;background:linear-gradient(90deg,transparent,rgb(var(--shade)/.82) 52%,rgb(var(--shade)/.73))}
+ .section-heading h2{max-width:17ch}
+ .service-copy h2{font-size:clamp(3rem,6.3vw,7rem)}
+}
+@media(max-width:919px){
+ .service-copy:has(h2){width:96%}
+ [data-walk] .service-chapter:has(h3)::after{background:linear-gradient(transparent calc(var(--line) - 17svh),rgb(var(--shade)/.87) var(--line),rgb(var(--shade)/.65))}
+}
