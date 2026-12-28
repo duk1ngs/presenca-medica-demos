@@ -296,3 +296,39 @@ html[data-enhanced]:not([data-scrolled]) .mast:not(:focus-within) .sound{opacity
  .service-stage[data-walk]{--line:44svh}
  [data-walk] .reel-meter{display:none}
 }
+
+@font-face{font-family:Display0;src:url(bodoni-moda.woff2);font-weight:600;font-display:swap}
+[data-brand=lottus]{--font:Display0,Georgia,serif}
+@font-face{font-family:Display1;src:url(barlow-condensed.woff2);font-weight:600;font-display:swap}
+[data-brand=rj]{--font:Display1,DM,sans-serif}
+@font-face{font-family:Display2;src:url(manrope.woff2);font-weight:600;font-display:swap}
+[data-brand=farasi]{--font:Display2,DM,sans-serif}
+@font-face{font-family:Display3;src:url(lora.woff2);font-weight:600;font-display:swap}
+[data-brand=casa]{--font:Display3,Georgia,serif}
+h1,h2,.service-copy h3,.craft-copy h3{letter-spacing:-.033em}
+[data-brand=rj] :is(h1,h2,.service-copy h3){text-transform:uppercase;letter-spacing:.005em}
+.section-heading,.craft-copy,.review-list,.visit dl{text-align:left}
+.section-heading :is(h2,p),.craft-copy p{margin-inline:0}
+.craft-copy .actions{align-items:flex-start}
+[data-walk] .service-copy:has(h3){text-align:left}
+[data-walk] .service-copy h3:after{margin-inline:0}
+[data-walk] .service-copy p{margin-inline:0}
+@media(min-width:920px) and (min-height:600px){
+ .service-stage[data-walk]{--line:48svh}
+ [data-walk] .atelier{width:64%;height:75svh;top:12svh;left:0}
+ [data-walk] .service-chapter:has(h3){margin-left:56%;padding:var(--nav-height) 5vw 0 1vw;overflow:visible;align-items:center}
+ [data-walk] .service-chapter:has(h3)::after{inset:-5% -10% -5% -20%;background:linear-gradient(90deg,transparent,rgb(var(--shade)/.84) 33%)}
+ [data-walk] .service-copy h3{font-size:clamp(2rem,4vw,4.6rem)}
+ [data-walk] .service-copy p{max-width:41ch}
+ [data-walk]:has(.service-chapter:nth-child(4)[data-reading]) .service-copy h3{color:var(--accent)}
+ .gallery .section-heading{display:flex;justify-content:space-between;align-items:end;gap:28px}
+ .gallery .section-heading .source{margin:0}
+ .reviews .inner,.visit .inner{display:grid;grid-template-columns:2fr 3fr;gap:3vw;align-items:start}
+ .reviews .inner> .actions,.visit .inner> .actions{grid-column:2;justify-content:flex-start}
+ .review-list,.visit dl{margin:0}
+}
+@media(max-width:919px){
+ [data-walk] .service-copy:has(h3){padding-inline:2vw}
+ [data-walk] .service-copy h3{font-size:clamp(1.55rem,7.65vw,2.8rem)}
+ .craft-copy{width:100%}
+}
