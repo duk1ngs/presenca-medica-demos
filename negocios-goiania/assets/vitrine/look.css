@@ -131,3 +131,21 @@ output{font:600 13px D;font-variant-numeric:tabular-nums}
 }
 @media(prefers-reduced-motion:reduce){#topo{height:auto}#topo .stage{position:relative}#walk{display:none}}
  #topo header .logo{font-size:0} #topo header .logo svg{height:30px;width:42px} 
+#topo{position:relative;height:auto}
+#topo .stage{height:auto;grid-template-rows:80px calc(100svh - 160px) 80px auto;position:relative}
+.chapter{text-align:center;padding-block:40px;z-index:3}
+.chapter .tabs{max-width:520px;margin:0 auto 24px;justify-content:space-evenly}
+.reading{max-width:680px;margin:auto}
+.reading h2{font:700 clamp(25px,3vw,46px)/1.12 D;text-transform:none;letter-spacing:-.04em}
+.reading p{font-size:clamp(15px,1.22vw,19px);line-height:1.45;text-wrap:pretty;margin:14px 0;color:#f1f1f1}
+#servicos{position:absolute;top:100svh}
+.rail #topo{height:460svh}
+.rail #topo .stage{position:sticky;height:100svh;grid-template-rows:80px 1fr 80px}
+.rail .chapter{position:absolute;inset:0;padding:0 var(--x);display:flex;flex-direction:column;justify-content:space-between;opacity:var(--read,0);background:linear-gradient(#030609cf,transparent 21%,transparent 39%,#030609e6 67%,#030609 99%);pointer-events:none}
+.rail .chapter:not([inert]) :is(button,a){pointer-events:auto}
+.rail .chapter .tabs{margin:3svh auto 0;width:100%}
+.rail .reading{margin:0 auto 4svh}
+.rail .interior{--shade:calc(.44 - var(--read,0)*.39)}
+.rail #topo :is(header,.intro,.deck){opacity:var(--start,1);animation:none}
+.rail #topo header[inert]{pointer-events:none}
+@media(max-width:600px){.reading p{font-size:clamp(14px,1.85svh,16px);line-height:1.38;margin:10px auto}.rail .reading{margin-bottom:2svh}.chapter .tabs button{font-size:14px}}
