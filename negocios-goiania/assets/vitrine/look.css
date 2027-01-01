@@ -108,3 +108,26 @@ output{font:600 13px D;font-variant-numeric:tabular-nums}
  .intro h1{font-size:min(19vw,11svh);margin-block:15px}
 }
 @media(max-width:360px){header .outline{font-size:12px;padding:9px 8px}.tag{letter-spacing:.02em}}
+#topo{height:245svh}
+#topo .stage{height:100svh;min-height:0;position:sticky;grid-template-rows:86px 1fr 84px}
+.interior,.interior img,#walk,.interior:after{position:absolute;inset:0}
+.interior{z-index:-1;--shade:.45;background:#090b0c}
+.interior:after{content:"";background:linear-gradient(#03070bd9,transparent 32%,transparent 60%,#03070bd9),rgb(3 7 11 / var(--shade))}
+#walk{opacity:0;transition:opacity .8s ease}#walk.ready{opacity:1}#walk canvas{cursor:auto;touch-action:auto}
+#topo .intro{align-self:center;text-align:center;padding:0;pointer-events:none}
+#topo h1{font-size:clamp(56px,min(11vw,17svh),168px);margin:0;letter-spacing:-.015em;text-shadow:0 4px 36px #0006}
+#topo .intro p{margin:20px auto 0;max-width:none;font-size:clamp(12px,1.1vw,17px);color:white;letter-spacing:.06em}
+#topo header,#topo .deck{border:none}
+#topo .deck{justify-content:center}#topo .deck a{min-height:46px}
+#topo .logo{font-size:20px}
+#topo .logo svg{width:38px}
+#topo .outline{min-height:42px}
+@media(max-width:800px),(max-aspect-ratio:4/5){
+ #topo .stage{grid-template-rows:74px 1fr 76px}
+ #topo .logo{font-size:16px}
+ #topo h1{font-size:min(19vw,15svh)}
+ [data-brand=rj] #topo h1{font-size:16vw}
+ #topo .intro p{letter-spacing:.015em;max-width:29ch}
+}
+@media(prefers-reduced-motion:reduce){#topo{height:auto}#topo .stage{position:relative}#walk{display:none}}
+ #topo header .logo{font-size:0} #topo header .logo svg{height:30px;width:42px} 
