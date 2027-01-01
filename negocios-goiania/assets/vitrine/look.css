@@ -225,5 +225,3 @@ html[data-brand=casa] #topo nav.open{background:#342719}
 @media(max-width:700px){#topo .signature p{font-size:10px;letter-spacing:.1em}[data-brand=farasi] #topo .prints img:nth-child(2){flex:4}[data-brand=casa] #topo .prints img:first-child{flex:2.6}}
 @media(prefers-reduced-motion:reduce){#topo * ,#topo *:before{animation:none!important}}
 .motion-photo #topo#topo{background:transparent}
-.lens{display:flex;width:100%;height:100%;transform:translate3d(var(--dx,0px),var(--dy,0px),0) scale(var(--zoom,1));transform-origin:50% 50%}.lens img{min-width:0}#topo .prints .lens{flex:none}
-#servicos .stage{overflow:visible}
