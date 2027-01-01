@@ -131,21 +131,57 @@ output{font:600 13px D;font-variant-numeric:tabular-nums}
 }
 @media(prefers-reduced-motion:reduce){#topo{height:auto}#topo .stage{position:relative}#walk{display:none}}
  #topo header .logo{font-size:0} #topo header .logo svg{height:30px;width:42px} 
-#topo{position:relative;height:auto}
-#topo .stage{height:auto;grid-template-rows:80px calc(100svh - 160px) 80px auto;position:relative}
-.chapter{text-align:center;padding-block:40px;z-index:3}
-.chapter .tabs{max-width:520px;margin:0 auto 24px;justify-content:space-evenly}
-.reading{max-width:680px;margin:auto}
-.reading h2{font:700 clamp(25px,3vw,46px)/1.12 D;text-transform:none;letter-spacing:-.04em}
-.reading p{font-size:clamp(15px,1.22vw,19px);line-height:1.45;text-wrap:pretty;margin:14px 0;color:#f1f1f1}
-#servicos{position:absolute;top:100svh}
-.rail #topo{height:460svh}
-.rail #topo .stage{position:sticky;height:100svh;grid-template-rows:80px 1fr 80px}
-.rail .chapter{position:absolute;inset:0;padding:0 var(--x);display:flex;flex-direction:column;justify-content:space-between;opacity:var(--read,0);background:linear-gradient(#030609cf,transparent 21%,transparent 39%,#030609e6 67%,#030609 99%);pointer-events:none}
-.rail .chapter:not([inert]) :is(button,a){pointer-events:auto}
-.rail .chapter .tabs{margin:3svh auto 0;width:100%}
-.rail .reading{margin:0 auto 4svh}
-.rail .interior{--shade:calc(.44 - var(--read,0)*.39)}
-.rail #topo :is(header,.intro,.deck){opacity:var(--start,1);animation:none}
-.rail #topo header[inert]{pointer-events:none}
-@media(max-width:600px){.reading p{font-size:clamp(14px,1.85svh,16px);line-height:1.38;margin:10px auto}.rail .reading{margin-bottom:2svh}.chapter .tabs button{font-size:14px}}
+@font-face{font-family:Book;src:url(../lora.woff2);font-display:swap}
+#topo{height:auto;min-height:92svh;padding:0 var(--x);display:flex;flex-direction:column;background:#080d10}
+#topo header{height:clamp(72px,10svh,100px);flex:none;border-bottom:1px solid #8884}
+.opening{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4svh,48px);padding:36px 0;text-align:center}
+.signature p{font:600 clamp(10px,1vw,13px) D;letter-spacing:.15em;text-transform:uppercase;color:var(--a)}
+#topo h1{font-size:min(12vw,15svh);margin:18px 0 0}
+.prints{display:flex;gap:1vw;width:min(66vw,980px);height:min(35svh,370px)}
+.prints img{width:0;flex:1;min-width:0;object-fit:cover}
+#topo .deck{align-self:center;margin:0}
+#topo .deck a{max-width:none;padding:14px 0;letter-spacing:.12em;border-bottom:1px solid currentColor}
+[data-brand=lottus] #topo{background:radial-gradient(ellipse at center,#302318,#100e0c 68%)}
+[data-brand=lottus] .prints{order:-1;width:min(44vw,470px);height:min(39svh,440px);border-radius:50% 50% 3px 3px/65% 65% 0 0;overflow:hidden}
+[data-brand=lottus] .prints img{object-position:70% center}
+[data-brand=lottus] #topo h1,[data-brand=casa] #topo h1{font:400 min(10vw,13svh)/1 Book,Georgia;text-transform:none;letter-spacing:-.065em}
+[data-brand=rj] #topo{background:radial-gradient(ellipse at 50% 60%,#3f111c,#0d080b 65%)}
+[data-brand=rj] .prints{clip-path:polygon(7% 0,100% 0,93% 100%,0 100%)}
+[data-brand=rj] .prints img{object-position:50% 58%}
+[data-brand=farasi] #topo{background:#061711}
+[data-brand=farasi] .prints{order:-1;height:min(40svh,390px)}
+[data-brand=farasi] .prints img:nth-child(2){flex:2;object-position:76% center}
+[data-brand=farasi] .prints img:not(:nth-child(2)){height:76%;align-self:center}
+[data-brand=farasi] #topo h1{font-size:min(9vw,12svh);letter-spacing:.015em}
+[data-brand=casa] #topo{background:#f4ede1;color:#382c21;--a:#81522b}
+[data-brand=casa] #topo .outline{border-color:#907b65}
+[data-brand=casa] #topo nav.open{background:#f4ede1}
+[data-brand=casa] .prints img:first-child{flex:1.8;border-radius:0 80px 0 0}
+[data-brand=casa] .prints img:last-child{margin-top:18px}
+#servicos{position:relative;top:auto;height:auto}
+.rail #servicos{height:300svh}
+#servicos .stage{position:relative;height:auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:40px 5vw;background:#090e12}
+.rail #servicos .stage{position:sticky;height:100svh}
+#servicos .interior{position:relative;inset:auto;width:min(68vw,920px);height:min(43svh,470px);overflow:hidden;z-index:0;flex:none}
+#servicos .interior:after{display:none}
+#servicos canvas{width:100%;height:100%}
+.chapter{text-align:center;width:min(100%,690px)}
+.chapter .tabs{max-width:510px;margin:0 auto 22px;justify-content:space-around}
+.reading h2{font:700 clamp(24px,2.4vw,40px)/1.15 D;letter-spacing:-.035em;text-transform:none}
+.reading p{font-size:clamp(15px,1.17vw,19px);line-height:1.5;margin:14px auto;color:#d3d7da;text-wrap:pretty}
+@media(max-width:800px){
+ #topo h1{font-size:17vw}
+ [data-brand=lottus] #topo h1,[data-brand=casa] #topo h1{font-size:15vw}
+ [data-brand=farasi] #topo h1{font-size:13vw}
+ .prints{width:87vw;height:28svh;gap:7px}
+ [data-brand=lottus] .prints{width:66vw;height:34svh}
+ [data-brand=rj] .prints img{object-position:69% center}
+ [data-brand=farasi] .prints{height:31svh}
+ [data-brand=casa] .prints img:first-child{border-radius:0 44px 0 0}
+ #servicos .interior{width:min(87vw,580px);height:34svh}
+ #servicos .stage{padding:20px 5vw;gap:14px}
+ .chapter .tabs{margin-bottom:16px}.chapter .tabs button{font-size:14px}
+ .reading p{font-size:clamp(14px,1.86svh,16px);line-height:1.39;margin:10px auto}
+}
+@media(max-height:760px){#servicos .interior{height:30svh}.chapter .tabs{margin-bottom:10px}}
+[data-brand=casa] #topo h1{text-shadow:none}#servicos .interior img{position:absolute;inset:0}

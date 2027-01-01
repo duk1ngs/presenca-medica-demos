@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
-const stage=$('.stage'),topArea=$('#topo'),panel=$('.chapter'),buttons=all('.tabs button'),parts=all('.descriptions article'),hall=$('#walk');
+const stage=$('.stage'),topArea=$('#servicos'),panel=$('.chapter'),buttons=all('.tabs button'),parts=all('.descriptions article'),hall=$('#walk');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'),clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>clamp(x)**2*(3-2*clamp(x));
 let walk,raf,selected=0,prev=-1;
 function choose(i){
@@ -9,12 +9,8 @@ function choose(i){
 function draw(){
  raf=0;
  if(!document.body.classList.contains('rail'))return;
- const u=clamp(-topArea.getBoundingClientRect().top/(topArea.offsetHeight-stage.offsetHeight))*3.6;
+ const u=clamp(-topArea.getBoundingClientRect().top/(topArea.offsetHeight-stage.offsetHeight))*2+1;
  const frame=u<1?283+35*u:318+100*Math.min(2,u-1);
- const v=ease((u-.46)/.48);
- stage.style.setProperty('--read',v);stage.style.setProperty('--start',1-ease(u/.48));
- panel.inert=v<.3;
- for(const el of [$('.deck'),$('header')])el.inert=u>.42;
  const i=Math.max(0,Math.min(2,Math.round(u-1)));
  if(i!==selected)choose(i);
  $('.reading').style.opacity=.26+.74*ease((.5-Math.abs(Math.min(3,u)-1-i))/.31);
@@ -30,16 +26,17 @@ function layout(){
  request()
 }
 buttons.forEach((b,i)=>b.onclick=()=>{
- if(!document.body.classList.contains('rail'))return choose(i);
- scrollTo({top:topArea.offsetTop+(topArea.offsetHeight-stage.offsetHeight)*(1+i)/3.6,behavior:'smooth'})
+ if(!document.body.classList.contains('rail')){choose(i);walk?.draw(318+i*100);return;}
+ scrollTo({top:topArea.offsetTop+(topArea.offsetHeight-stage.offsetHeight)*i/2,behavior:'smooth'})
 });
 choose(0);layout();addEventListener('scroll',request,{passive:true});addEventListener('resize',layout);reduce.onchange=layout;
-if(!reduce.matches&&!navigator.connection?.saveData)import('./showroom.js?v=rail2').then(async api=>{
+const watch=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)return;watch.disconnect();if(!reduce.matches&&!navigator.connection?.saveData)import('./showroom.js?v=gallery3').then(async api=>{
  walk=await api.mountStudio(hall,document.documentElement.dataset.brand);
  if(!walk)return;
- walk.draw(283);request();hall.classList.add('ready');
+ walk.draw(318);request();hall.classList.add('ready');
  hall.querySelector('canvas').onwebglcontextlost=()=>hall.classList.remove('ready')
 }).catch(()=>hall.classList.remove('ready'));
+},{rootMargin:'0px 0px 10% 0px'});watch.observe(hall);
 const dialog=$('dialog'),viewer=$('#viewer'),menu=$('.menu');
 function navigation(isOpen){$('nav').classList.toggle('open',isOpen);menu.setAttribute('aria-expanded',isOpen)}
 document.addEventListener('click',e=>navigation(menu.contains(e.target)&&!$('nav').classList.contains('open')));
@@ -58,3 +55,4 @@ for(const post of all('.post'))post.onclick=()=>{
     $('.embed').outerHTML='<iframe title="Reel do Instagram" src="https://www.instagram.com/reel/'+post.dataset.id+'/embed/" allowfullscreen></iframe>';
   };
 };
+
