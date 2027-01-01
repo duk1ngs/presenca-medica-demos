@@ -6,11 +6,30 @@ let walk,raf,selected=0,prev=-1;
 function choose(i){
  selected=i;parts.forEach((a,j)=>{a.hidden=i!==j;buttons[j].setAttribute('aria-pressed',i===j)});
 }
+const cover=$('.prints'),opening=$('#topo'),box=$('.interior'),signature=$('.signature'),explore=$('.deck');
+function reveal(){
+ const enabled=!reduce.matches && innerHeight>=480;
+ document.body.classList.toggle('motion-photo',enabled);
+ const t=enabled?clamp(scrollY/opening.offsetHeight):0;
+ const shift=enabled&&t<1?Math.max(0,topArea.getBoundingClientRect().top):0;
+ box.style.transform='translateY('+(-shift)+'px)';
+ box.style.opacity=enabled?ease((t-.58)/.25):1;
+ panel.style.opacity=enabled?ease((t-.76)/.24):1;
+ cover.style.visibility=t===1?'hidden':'visible';
+ if(t===1)return;
+ const b=box.getBoundingClientRect();
+ const y=box.offsetTop;
+ const k=ease(t/.78);
+ cover.style.clipPath='inset('+[y,b.left,opening.offsetHeight-y-b.height,document.documentElement.clientWidth-b.right].map(n=>Math.max(0,n*k)+'px').join(' ')+')';
+ cover.style.opacity=1-ease((t-.72)/.28);
+ signature.style.opacity=1-ease(t/.34);
+ explore.style.opacity=1-ease(t/.22);
+}
 function draw(){
- raf=0;
+ raf=0;reveal();
  if(!document.body.classList.contains('rail'))return;
  const u=clamp(-topArea.getBoundingClientRect().top/(topArea.offsetHeight-stage.offsetHeight))*2+1;
- const frame=u<1?283+35*u:318+100*Math.min(2,u-1);
+ const frame=318+100*Math.min(2,u-1)-34*(1-ease((scrollY/opening.offsetHeight-.58)/.42));
  const i=Math.max(0,Math.min(2,Math.round(u-1)));
  if(i!==selected)choose(i);
  $('.reading').style.opacity=.26+.74*ease((.5-Math.abs(Math.min(3,u)-1-i))/.31);
@@ -29,6 +48,10 @@ buttons.forEach((b,i)=>b.onclick=()=>{
  if(!document.body.classList.contains('rail')){choose(i);walk?.draw(318+i*100);return;}
  scrollTo({top:topArea.offsetTop+(topArea.offsetHeight-stage.offsetHeight)*i/2,behavior:'smooth'})
 });
+explore.querySelector('a').onclick=e=>{
+ if(reduce.matches)return;
+ e.preventDefault();topArea.scrollIntoView({behavior:'smooth'});
+};
 choose(0);layout();addEventListener('scroll',request,{passive:true});addEventListener('resize',layout);reduce.onchange=layout;
 const watch=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)return;watch.disconnect();if(!reduce.matches&&!navigator.connection?.saveData)import('./showroom.js?v=gallery3').then(async api=>{
  walk=await api.mountStudio(hall,document.documentElement.dataset.brand);
@@ -36,7 +59,7 @@ const watch=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)return
  walk.draw(318);request();hall.classList.add('ready');
  hall.querySelector('canvas').onwebglcontextlost=()=>hall.classList.remove('ready')
 }).catch(()=>hall.classList.remove('ready'));
-},{rootMargin:'0px 0px 10% 0px'});watch.observe(hall);
+},{rootMargin:'0px 0px 48% 0px'});watch.observe(hall);
 const dialog=$('dialog'),viewer=$('#viewer'),menu=$('.menu');
 function navigation(isOpen){$('nav').classList.toggle('open',isOpen);menu.setAttribute('aria-expanded',isOpen)}
 document.addEventListener('click',e=>navigation(menu.contains(e.target)&&!$('nav').classList.contains('open')));
